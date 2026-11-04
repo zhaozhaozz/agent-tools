@@ -1,0 +1,11 @@
+{
+  "name": "agent-tools-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory docs",
+    "check": "node scripts/check.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "1.64.1" }
+}
