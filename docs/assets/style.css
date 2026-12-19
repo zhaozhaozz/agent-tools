@@ -303,7 +303,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .chapter-kicker{display:inline-block;font-size:13px;font-weight:700;color:#2f5534;background:#e6efe2;border:1px solid #c4d5be;border-radius:99px;padding:5px 13px;margin-bottom:14px}
 .chapter-head h2{font-size:32px;font-weight:600;line-height:1.34;letter-spacing:-.035em;color:var(--ink)}
 .chapter-head p{font-size:16.5px;line-height:1.82;color:var(--body);margin-top:14px}
-.chapter-head code,.mc-mobile-copy code{background:#e7ece3;color:var(--ink);padding:2px 6px;border-radius:4px}
+.chapter-head code,.mc-mobile-copy code,.auto-modes code{background:#e7ece3;color:var(--ink);padding:2px 6px;border-radius:4px}
+.auto-modes{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:12px}
+.auto-modes li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-size:15.5px;line-height:1.78;color:var(--body)}
+.auto-modes strong{color:var(--ink);font-weight:600}
+.demo-lead-note{font-size:14.5px;font-weight:500;color:var(--muted);margin:0 0 14px;line-height:1.7}
 
 .mc-sim-wrap{border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(25,58,49,.07)}
 .mc-sim-chrome{min-height:42px;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#334155}

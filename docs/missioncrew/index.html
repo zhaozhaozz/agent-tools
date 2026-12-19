@@ -349,13 +349,23 @@
       </div>
     </section>
 
-    <!-- Chapter 3: GitHub Event-Driven Automation + Self-Evolving Docs & Local Skills -->
+    <!-- Chapter 3: Multiple Automation Triggers + Self-Evolving Docs & Local Skills -->
     <section id="automation" class="mc-chapter section-width">
       <div class="chapter-head">
-        <span class="chapter-kicker">03 · 无需公网 IP · GitHub 事件驱动 + 定时与回调</span>
-        <h2>新 Issue 一到自动修并提 PR，收尾顺手沉淀文档、迭代本地 Skill。</h2>
-        <p>只需填入一个 GitHub Token，MissionCrew 即可只读轮询指定仓库的新 Issue、评论、PR 与被 <code>@</code> 通知（有公网入口也支持独立 8322 端口验签 Webhook）。事件直接唤醒频道里的 Agent 无人值守修复，还能叠加 Cron 定时与角色自登记的一次性事件回调（<code>callback.create</code>）。</p>
+        <span class="chapter-kicker">03 · 多种自动化触发 · 无人值守闭环</span>
+        <h2>多种触发方式自动唤醒 Agent，事件、定时与回调全自动闭环。</h2>
+        <p>不止手动发起对话——MissionCrew 支持多种自动化入口。脚本在独立工作目录运行并获得一次性平台令牌，可直接唤醒频道 Agent、同步看板、沉淀文档并顺手迭代本地 Skill；除了开箱即用的 GitHub 轮询，也支持其他平台与自定义系统：</p>
       </div>
+
+      <ul class="auto-modes">
+        <li><strong>GitHub 轮询（无需公网 IP）</strong>：填入 <code>GITHUB</code> Token 即可只读轮询指定仓库的新 Issue、评论、PR 与被 <code>@</code> 通知，免配公网地址与仓库 Webhook。</li>
+        <li><strong>通用 Webhook（独立 8322 端口）</strong>：支持 GitHub、GitCode、GitLab、Standard Webhooks 及自建告警、CI/CD 或工单系统，验签后扇出给多个订阅脚本，绝不暴露主服务。</li>
+        <li><strong>Cron 定时脚本</strong>：按标准 crontab 定时巡检、生成汇总、同步外部数据源或做漏事件兜底，随时可手动试跑并查看 7 天运行日志。</li>
+        <li><strong>任务自动处理规则</strong>：新建 Task 命中标签表达式时自动派发进对应频道交给角色处理，并自动回写简报与状态。</li>
+        <li><strong>角色一次性回调（<code>callback.create</code>）</strong>：Agent 在任务中途自行登记到点、频道消息、Task 更新或事件过滤回调（如等 PR 合并或 CI 通过后再续做），人在频道内可见、可取消。</li>
+      </ul>
+
+      <p class="demo-lead-note">以下以「GitHub 轮询捕捉新 Issue」为例，展示自动化如何唤醒 Agent 无人值守修复、提 PR 并顺手沉淀文档与更新本地 Skill：</p>
 
       <div class="mc-sim-wrap" data-live-demo="automation" aria-label="动态演示：GitHub 轮询事件自动唤醒 Agent 修复 Issue 并更新文档与本地 Skill">
         <div class="mc-sim-chrome">
