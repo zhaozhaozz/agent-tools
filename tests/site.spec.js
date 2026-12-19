@@ -31,13 +31,14 @@ async function auditContrast(page) {
   expect(issues).toEqual([]);
 }
 
-test('homepage is short, concise, and links cleanly to both dedicated product pages', async ({ page }) => {
+test('homepage is concise, highlights each tool, and links cleanly to both product pages', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   await page.goto('./');
   await expect(page).toHaveTitle(/Agent Tools/);
   await expect(page.locator('h1')).toContainText('把工作');
+  await expect(page.locator('.mission-teaser .card-headline')).toContainText('多 Agent 同一话题协作');
   await expect(page.locator('.mission-teaser')).toContainText('适用场景');
   await expect(page.locator('.witden-teaser')).toContainText('适用场景');
   await expect(page.locator('#mission-run')).toHaveCount(0);
@@ -47,7 +48,6 @@ test('homepage is short, concise, and links cleanly to both dedicated product pa
   }
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px Grotesk'))).toBe(true);
-  // Homepage stays compact and readable in single-column layout (down from original 5359px).
   const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
   expect(pageHeight).toBeLessThan(2600);
 
@@ -62,47 +62,30 @@ test('homepage is short, concise, and links cleanly to both dedicated product pa
   expect(errors).toEqual([]);
 });
 
-test('MissionCrew page interactive demo, screenshot tabs, lightbox and copy controls work', async ({ page, context }) => {
+test('MissionCrew page streams all features top-to-bottom with live demos and no tabs/selects', async ({ page, context }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   await page.goto('./missioncrew/');
   await expect(page).toHaveTitle(/MissionCrew/);
-  await expect(page.locator('#demo .playground-note')).toContainText('使用示例数据');
 
-  // Interactive demo timeline
-  await page.locator('#mission-run').click();
-  await expect(page.locator('#mission-run')).toHaveText('暂停演示');
-  await expect(page.locator('#mission-messages')).toContainText('N+1 查询');
-  await page.locator('#mission-run').click();
-  const paused = await page.locator('#mission-messages').innerText();
-  await expect(page.locator('#mission-run')).toHaveText('继续协作演示');
-  await page.waitForTimeout(1900);
-  expect(await page.locator('#mission-messages').innerText()).toBe(paused);
-  await page.locator('#mission-run').click();
-  await expect(page.locator('#mission-status')).toHaveText('已沉淀待验收');
-  await expect(page.locator('#mission-messages')).toContainText('业务代码仓零侵入');
-  await page.locator('#mission-steps button').nth(0).click();
-  await expect(page.locator('#mission-status')).toHaveText('等待开始');
-  await page.locator('#mission-scenario').selectOption('github');
-  await expect(page.locator('#mission-channel')).toContainText('issue-231');
-  await page.locator('#mission-steps button').nth(3).click();
-  await expect(page.locator('#mission-messages')).toContainText('code-review Skill');
+  // Strictly no tabs, dropdowns, or static screenshots on MissionCrew page.
+  await expect(page.locator('select')).toHaveCount(0);
+  await expect(page.locator('[role="tablist"]')).toHaveCount(0);
+  await expect(page.locator('main img')).toHaveCount(0);
+  await expect(page.locator('[data-live-demo]')).toHaveCount(6);
 
-  // Real screenshot tabs & lightbox
-  await page.locator('#sc-tab-workflow').click();
-  await expect(page.locator('#sc-panel-workflow')).toBeVisible();
-  await expect(page.locator('#sc-panel-parallel')).toBeHidden();
-  await page.locator('#sc-tab-github').click();
-  await expect(page.locator('#sc-panel-github')).toBeVisible();
-  await page.locator('#sc-tab-skills').click();
-  await expect(page.locator('#sc-panel-skills')).toBeVisible();
-  await page.locator('.shot-zoom-btn').click();
-  await expect(page.locator('#lightbox')).toBeVisible();
-  await page.locator('#lightbox-close').click();
-  await expect(page.locator('#lightbox')).toBeHidden();
+  // Hero dynamic demo advances automatically into subsequent messages.
+  const heroDemo = page.locator('[data-live-demo="hero"]');
+  await expect(heroDemo.locator('[data-beat="0"]')).toBeVisible();
+  await expect(heroDemo.locator('[data-beat="1"]')).toBeVisible({ timeout: 6000 });
 
-  // Clipboard controls
+  // Scrolling down triggers downstream live demos automatically.
+  const autoDemo = page.locator('[data-live-demo="automation"]');
+  await autoDemo.scrollIntoViewIfNeeded();
+  await expect(autoDemo.locator('[data-beat="1"]')).toBeVisible({ timeout: 6000 });
+
+  // Clipboard controls still work.
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.locator('#copy-mc-install').click();
   await expect(page.locator('#toast')).toContainText('已复制');
@@ -110,6 +93,16 @@ test('MissionCrew page interactive demo, screenshot tabs, lightbox and copy cont
   await page.locator('#copy-agent-prompt').click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('mc start --open');
   expect(errors).toEqual([]);
+});
+
+test('MissionCrew page reveals all live demo content immediately under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./missioncrew/');
+  for (const name of ['hero', 'parallel', 'workflow', 'automation', 'skills', 'mobile']) {
+    const demo = page.locator(`[data-live-demo="${name}"]`);
+    const count = await demo.locator('[data-beat]').count();
+    await expect(demo.locator(`[data-beat="${count - 1}"]`)).toBeVisible();
+  }
 });
 
 test('witden page interactive demo and copy control work', async ({ page, context }) => {
@@ -176,7 +169,7 @@ test('all three pages remain readable without JavaScript', async ({ browser }) =
   await expect(page.locator('.witden-teaser')).toContainText('适用场景');
   await page.goto(`${base}/missioncrew/`);
   await expect(page.locator('h1')).toContainText('研发团队');
-  await expect(page.locator('#mc-install-code')).toContainText('mc start --open');
+  await expect(page.locator('[data-live-demo="automation"] [data-beat="4"]')).toBeVisible();
   await page.goto(`${base}/witden/`);
   await expect(page.locator('h1')).toContainText('团队同事');
   await expect(page.locator('#witden-deploy-code')).toContainText('docker compose up -d');
@@ -184,6 +177,7 @@ test('all three pages remain readable without JavaScript', async ({ browser }) =
 });
 
 test('text contrast and accessible button names hold across all three pages', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of ['./', './missioncrew/', './witden/']) {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);

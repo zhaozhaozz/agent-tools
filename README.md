@@ -2,11 +2,11 @@
 
 介绍 MissionCrew、witden、ShellGate、DockGate、shell-policy 与 corespec 的静态产品网站：
 
-- 总览首页（精简目录，列出各工具适用场景与关键特性）：https://zhaozhaozz.github.io/agent-tools/
-- MissionCrew 介绍与在线演示页：https://zhaozhaozz.github.io/agent-tools/missioncrew/
-- witden 介绍与在线演示页：https://zhaozhaozz.github.io/agent-tools/witden/
+- 总览首页（单栏舒展目录，每款工具提供一句话亮点、适用场景与关键特性）：https://zhaozhaozz.github.io/agent-tools/
+- MissionCrew 专属介绍页（从上到下滚动看完所有特性，真实界面风格动态演示）：https://zhaozhaozz.github.io/agent-tools/missioncrew/
+- witden 专属介绍页（含在线交互演示与 Docker 部署指南）：https://zhaozhaozz.github.io/agent-tools/witden/
 
-在线交互演示放在各自产品的独立介绍页内（纯前端示例数据，不连接生产服务、不需要 API Key）。
+全部动态与交互演示均为纯前端示例数据，不连接生产服务、不需要 API Key，并支持 `prefers-reduced-motion` 与无 JS 完整阅读。
 
 ## 本地运行
 
@@ -22,8 +22,6 @@ npm run check
 npx playwright install chromium
 npm test
 ```
-
-测试覆盖三页的跨页跳转、首页高度约束、产品页在线交互演示、MissionCrew 实拍场景切换与大图查看、复制安装/部署命令、WCAG 对比度、无 JS 可用性与多宽度响应式布局。`PLAYWRIGHT_BROWSERS_PATH` 可指定已有的浏览器缓存；测试产物写入忽略的 `temp/`。
 
 ## 发布
 

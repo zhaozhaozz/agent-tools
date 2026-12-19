@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f5ef">
-  <meta name="description" content="MissionCrew 把本机已安装的 13 款 Agent CLI 组成真正会协作的研发团队：复用现有订阅、不污染业务代码仓、支持无主控/有主控与 GitHub 事件自动修 Issue。">
+  <meta name="description" content="MissionCrew 把本机已安装的 13 款 Agent CLI 组成真正会协作的研发团队：同话题多模型并行、可选主控自动流水线、GitHub 事件闭环、零污染业务代码仓。">
   <meta property="og:title" content="MissionCrew · 把本机 Agent CLI 组成一支研发团队">
   <meta property="og:description" content="复用 Claude Code、Codex、Antigravity、Kimi 等本地 Agent 与现有订阅，同频道协作开发，准则、Skill 与文档全存 ~/.missioncrew/，零侵入业务仓。">
   <meta property="og:type" content="website">
@@ -23,11 +23,7 @@
     <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M16 5v14"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M15 6V3H3v12h3"/></symbol>
-    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path d="M9 20c-4 1-4-2-6-2m12 4v-4c.1-1-.3-1.8-1-2.3 3.3-.4 6.8-1.6 6.8-7.3A5.7 5.7 0 0 0 19.3 4 5.3 5.3 0 0 0 19.2.2S18 0 15 1.8a13.6 13.6 0 0 0-6 0C6 0 4.8.2 4.8.2A5.3 5.3 0 0 0 4.7 4a5.7 5.7 0 0 0-1.5 4.1c0 5.7 3.5 6.9 6.8 7.3-.7.5-1.1 1.3-1 2.3V22" transform="translate(1 1) scale(.9)"/></symbol>
   </defs></svg>
 
@@ -35,232 +31,537 @@
     <a class="brand" href="../" aria-label="返回 Agent Tools 首页"><img src="../assets/favicon.svg" width="28" height="28" alt=""><span>agent<span class="brand-light">tools</span><span class="brand-dot">.</span></span></a>
     <nav class="nav" aria-label="MissionCrew 页面导航">
       <a href="../">返回总览</a>
-      <a href="#demo">在线演示</a>
-      <a href="#pillars">核心优势</a>
-      <a href="#scenarios">实拍场景</a>
-      <a href="#runtimes">支持 CLI</a>
+      <a href="#parallel">平等协作</a>
+      <a href="#workflow">主控流水线</a>
+      <a href="#automation">事件自动化</a>
+      <a href="#workbench">工作台</a>
       <a href="#install">快速上手</a>
     </nav>
     <a class="nav-github" href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#github"/></svg><span>GitHub</span><svg class="icon small"><use href="#external"/></svg></a>
   </header>
 
   <main id="main">
+    <!-- Hero + Dynamic Main Interface Preview -->
     <section class="mc-hero section-width">
       <div class="mc-hero-copy">
         <span class="mc-eyebrow">MissionCrew · 开源 MIT · 本机运行</span>
         <h1>把本机 Agent CLI，<br>组成一支<span class="hero-accent">研发团队<span class="accent-line"></span></span>。</h1>
-        <p class="hero-intro">直接使用你本机已登录的 <strong>Claude Code、Codex、Antigravity、Grok、Cursor、Kimi</strong> 等本地 Agent 与现有订阅（零额外 API 加价），在一个频道里 <code>@</code> 一下协同排查、开发、评审与测试；准则、本地 Skill 与文档库全存 <code>~/.missioncrew/</code>，<strong>绝不污染业务代码仓</strong>。</p>
+        <p class="hero-intro">直接复用你本机已登录的 <strong>Claude Code、Codex、Antigravity、Grok、Cursor、Kimi</strong> 等 13 款本地 Agent 与现有订阅（零额外 API 加价），在同一个话题频道里 <code>@</code> 一下协同排查、开发、评审与测试；准则、本地 Skill 与文档库全存 <code>~/.missioncrew/</code>，<strong>绝不污染业务代码仓</strong>。</p>
         <div class="hero-actions">
-          <a class="button primary" href="#demo">体验在线交互演示<svg class="icon"><use href="#arrow"/></svg></a>
-          <a class="button outline" href="#install">30 秒安装上手</a>
-          <a class="text-link" href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">GitHub 仓库<svg class="icon small"><use href="#external"/></svg></a>
+          <a class="button primary" href="#install">30 秒安装上手<svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="button outline" href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">GitHub 仓库<svg class="icon small"><use href="#external"/></svg></a>
         </div>
         <div class="mc-stats">
-          <div><strong>13 款 CLI + pi</strong><span>复用本机订阅与自定义 API</span></div>
-          <div><strong>0 侵入代码仓</strong><span>配置与文档独立 Git 管理</span></div>
-          <div><strong>5 家限额监控</strong><span>额度用尽自动停用与恢复</span></div>
+          <div><strong>13 款本地 CLI + pi</strong><span>复用现有订阅与自定义 API</span></div>
+          <div><strong>0 文件写入业务仓</strong><span>准则、Skill 与文档独立版本管理</span></div>
+          <div><strong>5 家限额窗口监控</strong><span>额度用尽自动停用、重置后恢复</span></div>
         </div>
       </div>
 
-      <figure class="mc-hero-shot">
-        <div class="window-top">
-          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>MissionCrew <span class="window-path">/ # issue-142-优惠券叠加</span></span>
-          <button class="shot-zoom-btn" type="button" data-zoom-src="../assets/images/missioncrew/chat.jpg" data-zoom-caption="同一频道内 @claude、@codex 并行排查与修复、@kimi 补回归测试，结论沉淀进项目文档" aria-label="放大查看 MissionCrew 主界面实拍截图"><svg class="icon small"><use href="#zoom"/></svg><span>放大</span></button>
+      <!-- Live Demo 0: Real MissionCrew Interface (Hero) -->
+      <div class="mc-sim-wrap" data-live-demo="hero" aria-label="MissionCrew 真实界面动态演示：同频道多 Agent 协作修复优惠券叠加问题">
+        <div class="mc-sim-chrome">
+          <span class="mc-sim-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mc-sim-url">127.0.0.1:8321 · MissionCrew</span>
+          <span class="mc-sim-live"><i class="live-dot" aria-hidden="true"></i><span data-status>使用示例数据的动态演示</span></span>
         </div>
-        <button class="shot-trigger" type="button" data-zoom-src="../assets/images/missioncrew/chat.jpg" data-zoom-caption="同一频道内 @claude、@codex 并行排查与修复、@kimi 补回归测试，结论沉淀进项目文档" aria-label="点击放大查看 MissionCrew 频道协作截图">
-          <img src="../assets/images/missioncrew/chat.jpg" alt="MissionCrew 实拍界面：在同一个频道里 @claude、@codex 并行排查与修复、@kimi 补回归测试，结论沉淀进项目文档" width="1920" height="1590">
-        </button>
-        <figcaption>按话题分频道：同一频道内 @claude、@codex 并行排查与修复、@kimi 补回归测试。</figcaption>
-      </figure>
-    </section>
+        <div class="mc-ui">
+          <aside class="mc-ui-side" aria-hidden="true">
+            <div class="mc-ui-brand"><span class="mc-logo-sq">M</span><strong>MissionCrew</strong></div>
+            <div class="mc-ui-proj"><span>WebShop</span><span>⌄</span></div>
+            <div class="mc-ui-group">
+              <div class="mc-ui-label">频道 <span>4</span></div>
+              <div class="mc-ui-item"># general</div>
+              <div class="mc-ui-item"># feature-积分抵扣</div>
+              <div class="mc-ui-item"># 订单接口变慢</div>
+              <div class="mc-ui-item active"># issue-142-优惠券叠加</div>
+            </div>
+            <div class="mc-ui-group">
+              <div class="mc-ui-label">文档 · 准则 · SKILL</div>
+              <div class="mc-ui-item">reports/</div>
+              <div class="mc-ui-item">dev-workflow</div>
+              <div class="mc-ui-item">local-ci · code-review</div>
+            </div>
+            <div class="mc-ui-group">
+              <div class="mc-ui-label">角色 <span>4</span></div>
+              <div class="mc-ui-role"><i class="dot-claude"></i>@claude</div>
+              <div class="mc-ui-role"><i class="dot-codex"></i>@codex</div>
+              <div class="mc-ui-role"><i class="dot-agy"></i>@antigravity</div>
+              <div class="mc-ui-role"><i class="dot-kimi"></i>@kimi</div>
+            </div>
+          </aside>
+          <div class="mc-ui-main">
+            <div class="mc-ui-head">
+              <div>
+                <div class="mc-ui-title"><strong># issue-142-优惠券叠加</strong><span class="mc-badge-active">活跃</span></div>
+                <div class="mc-ui-sub">用途 排查并修复购物车多张优惠券叠加总价异常 · 工作目录 ~/code/webshop</div>
+              </div>
+              <span class="mc-ws-pill" data-ws-badge>工作区 1</span>
+            </div>
+            <div class="mc-ui-stream" data-stream>
+              <div class="mc-msg human" data-beat="0" data-status-text="human 在频道同时 @claude 与 @codex">
+                <div class="mc-bubble-human">
+                  <div class="mc-msg-meta"><strong>human</strong><span>18:20</span></div>
+                  <p><span class="mc-mention orange">@claude</span> <span class="mc-mention blue">@codex</span> 优惠券叠加的时候总价算多了，帮我看看哪里的问题</p>
+                </div>
+                <span class="mc-av human" aria-hidden="true">H</span>
+              </div>
 
-    <section id="pillars" class="mc-pillars section-width">
-      <div class="section-heading">
-        <h2>为什么用 MissionCrew</h2>
-        <p>不重写模型、不额外收费、不往业务仓库塞文件，只把多 Agent 协作最琐碎的环节接顺。</p>
-      </div>
-      <div class="pillar-grid">
-        <article class="pillar-card">
-          <span class="pillar-num">01</span>
-          <h3>复用本地 Agent 与现有订阅，零二次收费</h3>
-          <p>直接调度本机已安装的 13 款 Agent CLI 与已有订阅，也支持通过 <code>pi</code> 接入 OpenAI / Anthropic 兼容的自定义 API。一个需求一个频道，所有 Agent 共读频道历史，告别在多个终端间复制粘贴；支持手机局域网续控与 5 家账户限额自动启停。</p>
-        </article>
-        <article class="pillar-card">
-          <span class="pillar-num">02</span>
-          <h3>全流程工程工作台，绝不污染业务代码仓</h3>
-          <p>每个项目自带版本化的<strong>开发/流程准则</strong>、<strong>本地 Skill 包</strong>（导入目录 / ZIP 或由 Agent 编写）、<strong>文档库</strong>、<strong>环境化凭据</strong>（不进 Prompt、日志自动脱敏）以及多仓库目录与 <strong>Git Worktree</strong> Diff 预览。全部存在 <code>~/.missioncrew/</code>，业务仓零侵入，且都能用自然语言让 Agent 维护。</p>
-        </article>
-        <article class="pillar-card">
-          <span class="pillar-num">03</span>
-          <h3>无主控 / 有主控双模式，协作方式随时切</h3>
-          <p>首次检测即按本机 CLI 名称建好平等默认角色（<code>@claude</code>、<code>@codex</code>、<code>@kimi</code>），开箱即可像技术群聊一样同时 <code>@</code> 多模型并行排查与互相 Review；需要全自动流水线时指定主控并写下流程准则，一句话提需求自动拆解、派发、打回返工到交付。</p>
-        </article>
-        <article class="pillar-card">
-          <span class="pillar-num">04</span>
-          <h3>GitHub 事件驱动 + 定时回调，无人值守闭环</h3>
-          <p>无需公网 IP 与 Webhook 配置，只需填入 GitHub Token 即可只读轮询指定仓库的新 Issue、评论、PR 与被 <code>@</code> 通知（有公网也支持独立 8322 端口验签 Webhook）。事件直接唤醒频道 Agent 在独立 Worktree 修复、跑本地 Skill、提 PR，并自动沉淀文档与更新本地 Skill。</p>
-        </article>
-      </div>
-    </section>
+              <div class="mc-msg agent" data-beat="1" data-thinking="@claude 正在排查 cart/pricing.py…" data-status-text="@claude 与 @codex 并行排查中">
+                <span class="mc-av claude" aria-hidden="true">C</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@claude</strong><span>runtime=claude · model=CLI 默认 · effort=CLI 默认</span></div>
+                  <p>看了 <code>cart/pricing.py</code>：多张券各自按商品原价算折扣再相加，导致折上折算多。建议改为按折后价顺序应用，满减券放在折扣券之后。</p>
+                </div>
+              </div>
 
-    <section id="demo" class="playground">
-      <div class="section-width">
-        <div class="playground-bar">
-          <div>
-            <h2>在线交互演示：走一遍多 Agent 协作。</h2>
-            <p class="playground-note">以下为使用示例数据的交互演示，纯前端运行，无需登录。</p>
-          </div>
-        </div>
+              <div class="mc-msg agent" data-beat="2" data-thinking="@codex 同步检查 apply_coupons() 边界…" data-status-text="@codex 补充边界缺陷">
+                <span class="mc-av codex" aria-hidden="true">X</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@codex</strong><span>runtime=codex · model=CLI 默认 · effort=CLI 默认</span></div>
+                  <p>同意这个判断，另外 <code>apply_coupons()</code> 没处理券面额大于订单总价时的归零兜底，建议一并修复。</p>
+                </div>
+              </div>
 
-        <article id="missioncrew" class="demo-panel">
-          <div class="demo-layout">
-            <div class="demo-guide">
-              <label class="scenario-label" for="mission-scenario">切换协作模式</label>
-              <select id="mission-scenario">
-                <option value="parallel">无主控 · 多模型并行排查</option>
-                <option value="github">有主控 · GitHub 事件自动修 Issue</option>
-              </select>
-              <p id="mission-brief" class="scenario-brief">默认无主控：同时 @claude、@codex 排查 P99 变慢，再接力修复、检视与补回归测试。</p>
-              <button id="mission-run" class="button primary run-button" type="button"><svg class="icon"><use href="#play"/></svg><span>开始协作演示</span></button>
-              <div class="demo-steps" id="mission-steps" aria-label="MissionCrew 演示步骤">
-                <button type="button" data-step="0" aria-current="step"><span>1</span><div><strong>进入频道</strong><small>提出目标或收到 GitHub 事件</small></div></button>
-                <button type="button" data-step="1"><span>2</span><div><strong>并行 / 派发</strong><small>多 CLI 共享同一上下文</small></div></button>
-                <button type="button" data-step="2"><span>3</span><div><strong>修复与验证</strong><small>独立 Worktree + 本地 Skill</small></div></button>
-                <button type="button" data-step="3"><span>4</span><div><strong>沉淀闭环</strong><small>文档与本地 Skill 自动更新</small></div></button>
+              <div class="mc-msg human" data-beat="3" data-status-text="human 分配 Worktree 修复与边界测试">
+                <div class="mc-bubble-human">
+                  <div class="mc-msg-meta"><strong>human</strong><span>18:24</span></div>
+                  <p><span class="mc-mention blue">@codex</span> 按这个方案在独立 worktree 修复并跑通 <code>local-ci</code>，结论写进文档；<span class="mc-mention purple">@kimi</span> 补叠加边界用例</p>
+                </div>
+                <span class="mc-av human" aria-hidden="true">H</span>
+              </div>
+
+              <div class="mc-msg agent" data-beat="4" data-thinking="@codex 正在 worktree fix/coupon-stack 修复并运行 local-ci…" data-status-text="@codex 已在独立 Worktree 修复并写入项目文档" data-ws="工作区 2 · fix/coupon-stack">
+                <span class="mc-av codex" aria-hidden="true">X</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@codex</strong><span>runtime=codex · model=CLI 默认 · effort=CLI 默认</span></div>
+                  <p>已在 worktree <code>fix/coupon-stack</code> 修复并跑通 <code>local-ci</code>（ruff / mypy / pytest 全部通过），排查与改动记录已发布到 <span class="mc-doc-chip">reports/coupon-fix.md</span>。</p>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="5" data-thinking="@kimi 正在补充 3 组叠加边界测试…" data-status-text="✓ 修复、文档与回归测试全部完成">
+                <span class="mc-av kimi" aria-hidden="true">K</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@kimi</strong><span>runtime=kimi · model=CLI 默认 · effort=CLI 默认</span></div>
+                  <p>已补 3 个叠加边界用例（满减+折扣、两张折扣券、券面额超过总价），全部通过。</p>
+                </div>
               </div>
             </div>
-            <div class="mission-window product-window">
-              <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>MissionCrew <span class="window-path">/ webshop · ~/.missioncrew/</span></span><span class="demo-label">交互预览</span></div>
-              <div class="mission-app">
-                <aside class="mock-sidebar" aria-label="演示频道">
-                  <span class="mock-project">webshop <span>⌄</span></span>
-                  <small>频道</small>
-                  <span class="mock-channel selected"># 订单接口变慢</span>
-                  <span class="mock-channel"># issue-231-退款</span>
-                  <small>不污染代码仓</small>
-                  <span class="mock-channel">准则 dev-workflow</span>
-                  <span class="mock-channel">本地 Skill local-ci</span>
-                  <span class="mock-channel">项目文档库</span>
-                  <div class="team-list">
-                    <small>本机 CLI 角色</small>
-                    <span><i class="team-dot green"></i>@claude <em id="role-claude-tag">默认</em></span>
-                    <span><i class="team-dot peach"></i>@codex <em>默认</em></span>
-                    <span><i class="team-dot blue"></i>@kimi <em>默认</em></span>
+            <div class="mc-ui-typing" data-typing aria-hidden="true"><span class="typing-dots"><i></i><i></i><i></i></span><span data-typing-text></span></div>
+            <div class="mc-ui-composer" aria-hidden="true">
+              <div class="mc-quick-roles"><span class="mc-role-chip"><i class="dot-claude"></i>@claude</span><span class="mc-role-chip"><i class="dot-codex"></i>@codex</span><span class="mc-role-chip"><i class="dot-agy"></i>@antigravity</span><span class="mc-role-chip"><i class="dot-kimi"></i>@kimi</span></div>
+              <div class="mc-input-row"><span>输入 @ 从列表选择角色；多选并行执行，共享频道历史</span><span class="mc-send-btn">发送</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Multi-agent parallel collaboration (Default Orchestrator-less) -->
+    <section id="parallel" class="mc-chapter section-width">
+      <div class="chapter-head">
+        <span class="chapter-kicker">01 · 默认开箱 · 复用本地订阅与无主控并行协作</span>
+        <h2>同一个话题里 @ 多个本机 CLI，告别来回复制粘贴。</h2>
+        <p>首次「重新检测」自动发现本机已登录的 13 款 Agent CLI，直接按工具名建好地位平等的默认角色（零额外 API 加价，内置 5 家账户限额窗口监控）。所有角色共读同一频道历史：同时 <code>@claude</code>、<code>@codex</code> 并行定位根因，下一句直接接力修复、检视与补测。</p>
+      </div>
+
+      <div class="mc-sim-wrap" data-live-demo="parallel" aria-label="动态演示：无主控模式下多 Agent 并行排查慢接口">
+        <div class="mc-sim-chrome">
+          <span class="mc-sim-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mc-sim-url">无主控模式 · # 订单接口变慢</span>
+          <span class="mc-sim-live"><i class="live-dot" aria-hidden="true"></i><span data-status>示例数据动态演示</span></span>
+        </div>
+        <div class="mc-ui">
+          <aside class="mc-ui-side" aria-hidden="true">
+            <div class="mc-ui-brand"><span class="mc-logo-sq">M</span><strong>MissionCrew</strong></div>
+            <div class="mc-ui-proj"><span>日常开发</span><span>⌄</span></div>
+            <div class="mc-ui-group">
+              <div class="mc-ui-label">频道 <span>4</span></div>
+              <div class="mc-ui-item"># general</div>
+              <div class="mc-ui-item active"># 订单接口变慢</div>
+              <div class="mc-ui-item"># 鉴权中间件重构</div>
+              <div class="mc-ui-item"># 调研-向量检索</div>
+            </div>
+            <div class="mc-ui-group">
+              <div class="mc-ui-label">平等角色（无主控）</div>
+              <div class="mc-ui-role"><i class="dot-claude"></i>@claude</div>
+              <div class="mc-ui-role"><i class="dot-codex"></i>@codex</div>
+              <div class="mc-ui-role"><i class="dot-kimi"></i>@kimi</div>
+            </div>
+          </aside>
+          <div class="mc-ui-main">
+            <div class="mc-ui-head">
+              <div>
+                <div class="mc-ui-title"><strong># 订单接口变慢</strong><span class="mc-badge-active">活跃</span></div>
+                <div class="mc-ui-sub">用途 排查 /api/orders P99 从 200ms 涨到 2s · 工作目录 平台内置工作区</div>
+              </div>
+              <span class="mc-ws-pill" data-ws-badge>工作区 1</span>
+            </div>
+            <div class="mc-ui-stream" data-stream>
+              <div class="mc-msg human" data-beat="0" data-status-text="同时 @claude 与 @codex 并行排查">
+                <div class="mc-bubble-human">
+                  <div class="mc-msg-meta"><strong>human</strong><span>10:12</span></div>
+                  <p><span class="mc-mention orange">@claude</span> <span class="mc-mention blue">@codex</span> 订单列表接口 <code>/api/orders</code> 的 P99 从 200ms 涨到了 2s，代码在 <code>api/orders.py</code>，你们各自看看可能是什么原因</p>
+                </div>
+                <span class="mc-av human" aria-hidden="true">H</span>
+              </div>
+
+              <div class="mc-msg agent" data-beat="1" data-thinking="@claude 与 @codex 正在并行分析代码与 SQL 计划…" data-status-text="@claude 发现 N+1 懒加载">
+                <span class="mc-av claude" aria-hidden="true">C</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@claude</strong><span>runtime=claude · model=opus · effort=CLI 默认</span></div>
+                  <p>看了 <code>api/orders.py</code> 和最近提交 <code>a3f9c1e</code>：给 <code>list_orders</code> 加了 <code>order.items</code> 懒加载，一页 50 条就是 51 次 SQL，建议改用 <code>selectinload(Order.items)</code> 一次预加载。</p>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="2" data-thinking="@codex 补充慢查询执行计划…" data-status-text="@codex 补充索引缺失根因">
+                <span class="mc-av codex" aria-hidden="true">X</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@codex</strong><span>runtime=codex · model=CLI 默认 · effort=CLI 默认</span></div>
+                  <p>同意 N+1 的判断，另外补充一点：<code>orders.created_at</code> 上没有索引，按时间倒序分页在 120 万行的表上走了全表扫描（<code>Seq Scan</code>，单次 380ms），两处都要修。</p>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="3" data-thinking="@claude 合并双方结论在 fix/orders-perf 完成修复…" data-status-text="@claude 吸收双方结论修复，P99 降至 140ms" data-ws="工作区 2 · fix/orders-perf">
+                <span class="mc-av claude" aria-hidden="true">C</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@claude</strong><span>runtime=claude · model=opus</span></div>
+                  <p>已完成：1）<code>list_orders</code> 改用 <code>selectinload</code> 预加载，查询数 51 → 2；2）新增索引迁移 <code>0042_orders_created_at_idx.py</code>。本地压测 P99 降到 <strong>140ms</strong>。</p>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="4" data-thinking="@codex 检视迁移锁表风险，@kimi 补充边界用例…" data-status-text="✓ 交叉检视与 4 组回归用例全部通过">
+                <span class="mc-av codex" aria-hidden="true">X</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@codex</strong><span>交叉检视</span></div>
+                  <p>检视通过。建议大表迁移改为 <code>CREATE INDEX CONCURRENTLY</code> 避免锁表，其余没有问题。</p>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="5" data-status-text="✓ 交叉检视与 4 组回归用例全部通过">
+                <span class="mc-av kimi" aria-hidden="true">K</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@kimi</strong><span>回归测试</span></div>
+                  <p>补了 4 个边界用例：空列表、恰好一页、跨页游标、同一时间戳多条订单排序稳定性，全部通过。</p>
+                </div>
+              </div>
+            </div>
+            <div class="mc-ui-typing" data-typing aria-hidden="true"><span class="typing-dots"><i></i><i></i><i></i></span><span data-typing-text></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Optional Orchestrator + Workflow Guidelines -->
+    <section id="workflow" class="mc-chapter alt-band">
+      <div class="section-width">
+        <div class="chapter-head">
+          <span class="chapter-kicker">02 · 可选开启 · 有主控 + 流程准则自动流水线</span>
+          <h2>一句话提需求，主控按准则拆解、评审、打回返工到提 PR。</h2>
+          <p>需要标准化流水线时，在项目设置中指定一个主控角色（例如 <code>@claude</code>），并用自然语言让它把研发规范写进准则 <code>dev-workflow</code>。此后直接发需求无需手动 <code>@</code> 任何人，主控按特长依次派发不同模型并把关验收。</p>
+        </div>
+
+        <div class="mc-sim-wrap" data-live-demo="workflow" aria-label="动态演示：有主控模式按 dev-workflow 自动推进并打回返工">
+          <div class="mc-sim-chrome">
+            <span class="mc-sim-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mc-sim-url">有主控模式 · 准则 dev-workflow · # feature-积分抵扣</span>
+            <span class="mc-sim-live"><i class="live-dot" aria-hidden="true"></i><span data-status>示例数据动态演示</span></span>
+          </div>
+          <div class="mc-ui">
+            <aside class="mc-ui-side" aria-hidden="true">
+              <div class="mc-ui-brand"><span class="mc-logo-sq">M</span><strong>MissionCrew</strong></div>
+              <div class="mc-ui-proj"><span>WebShop</span><span>⌄</span></div>
+              <div class="mc-ui-group">
+                <div class="mc-ui-label">准则 · SKILL</div>
+                <div class="mc-ui-item active">dev-workflow</div>
+                <div class="mc-ui-item">code-review</div>
+                <div class="mc-ui-item">local-ci</div>
+              </div>
+              <div class="mc-ui-group">
+                <div class="mc-ui-label">角色分工</div>
+                <div class="mc-ui-role"><i class="dot-claude"></i>@claude <em class="mc-lead-tag">主控</em></div>
+                <div class="mc-ui-role"><i class="dot-codex"></i>@codex</div>
+                <div class="mc-ui-role"><i class="dot-agy"></i>@antigravity</div>
+                <div class="mc-ui-role"><i class="dot-kimi"></i>@kimi</div>
+              </div>
+            </aside>
+            <div class="mc-ui-main">
+              <div class="mc-ui-head">
+                <div>
+                  <div class="mc-ui-title"><strong># feature-积分抵扣</strong><span class="mc-badge-active">活跃</span></div>
+                  <div class="mc-ui-sub">用途 下单页支持会员积分抵扣 · 工作目录 ~/code/webshop</div>
+                </div>
+                <span class="mc-ws-pill" data-ws-badge>工作区 1</span>
+              </div>
+              <div class="mc-ui-stream" data-stream>
+                <div class="mc-msg human" data-beat="0" data-status-text="human 直接提需求（不 @ 任何人，自动交给主控）">
+                  <div class="mc-bubble-human">
+                    <div class="mc-msg-meta"><strong>human</strong><span>14:03</span></div>
+                    <p>下单页支持会员积分抵扣：100 积分抵 1 元，单笔最多抵扣订单金额的 50%，按 <code>dev-workflow</code> 准则做完并提 PR。</p>
                   </div>
-                </aside>
-                <div class="mock-chat">
-                  <div class="chat-head"><strong id="mission-channel"># 订单接口变慢</strong><span id="mission-status" class="status-pill">等待开始</span></div>
-                  <div id="mission-messages" class="chat-messages" aria-live="polite" aria-atomic="true"></div>
-                  <div class="mock-composer"><span id="mission-mention">@claude @codex</span><span id="mission-composer">输入 @ 选择一个或多个角色并行执行</span><svg class="icon"><use href="#arrow"/></svg></div>
+                  <span class="mc-av human" aria-hidden="true">H</span>
+                </div>
+
+                <div class="mc-msg agent" data-beat="1" data-thinking="@claude（主控）按 dev-workflow 派发 @codex 实现…" data-status-text="主控派发 @codex 在独立 Worktree 开发" data-ws="工作区 2 · feat/points-deduction">
+                  <span class="mc-av claude" aria-hidden="true">C</span>
+                  <div class="mc-msg-body">
+                    <div class="mc-msg-meta"><strong>@claude</strong><em class="mc-lead-tag">主控</em><span>14:04</span></div>
+                    <p>收到，按 <code>dev-workflow</code> 推进。<span class="mc-mention blue">@codex</span> 在独立 worktree 实现 <code>apply_points()</code>（事务内锁账户扣减，上限按优惠券后金额算），跑通 <code>local-ci</code> 后汇报。</p>
+                  </div>
+                </div>
+
+                <div class="mc-msg agent" data-beat="2" data-thinking="@codex 实现完成并跑通 local-ci（412 passed）…" data-status-text="@codex 完成实现，主控自动转交 @antigravity 评审">
+                  <span class="mc-av codex" aria-hidden="true">X</span>
+                  <div class="mc-msg-body">
+                    <div class="mc-msg-meta"><strong>@codex</strong><span>runtime=codex</span></div>
+                    <p>已在 worktree <code>feat/points-deduction</code> 实现 <code>apply_points()</code>，跑通本地 <code>local-ci</code>（ruff / mypy / pytest 412 passed）。</p>
+                  </div>
+                </div>
+
+                <div class="mc-msg agent" data-beat="3" data-thinking="@antigravity 按 code-review 评审代码…" data-status-text="@antigravity 检出精度问题，主控自动打回返工">
+                  <span class="mc-av agy" aria-hidden="true">A</span>
+                  <div class="mc-msg-body">
+                    <div class="mc-msg-meta"><strong>@antigravity</strong><span>runtime=antigravity · 按 code-review 评审</span></div>
+                    <p>发现 1 个问题：<code>pricing.py:88</code> 抵扣金额用了 <code>float</code> 计算，存在分位精度误差，需改为 <code>Decimal</code> 按分取整。其余通过。</p>
+                  </div>
+                </div>
+
+                <div class="mc-msg agent" data-beat="4" data-thinking="@codex 修复 Decimal 精度，@kimi 补齐 6 个并发/边界回归用例…" data-status-text="@codex 返工修复，@kimi 回归通过">
+                  <span class="mc-av codex" aria-hidden="true">X</span>
+                  <div class="mc-msg-body">
+                    <div class="mc-msg-meta"><strong>@codex</strong><span>返工修复</span></div>
+                    <p>已改为 <code>Decimal</code> 按分取整，<code>local-ci</code> 全部通过；<span class="mc-mention purple">@kimi</span> 已补齐积分不足、50% 上限与并发双下单 6 个回归用例，全部通过。</p>
+                  </div>
+                </div>
+
+                <div class="mc-msg agent" data-beat="5" data-status-text="✓ 流水线交付完成：PR #218 与文档已生成">
+                  <span class="mc-av claude" aria-hidden="true">C</span>
+                  <div class="mc-msg-body">
+                    <div class="mc-msg-meta"><strong>@claude</strong><em class="mc-lead-tag">主控</em><span>14:21</span></div>
+                    <p>全流程完成：实现 → 评审（1 处精度问题已打回修复）→ 回归测试 → 已推送分支并创建 <strong>PR #218</strong>，方案与验证记录已写入 <span class="mc-doc-chip">reports/points-deduction.md</span>。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mc-ui-typing" data-typing aria-hidden="true"><span class="typing-dots"><i></i><i></i><i></i></span><span data-typing-text></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: GitHub Event-Driven Automation + Self-Evolving Docs & Local Skills -->
+    <section id="automation" class="mc-chapter section-width">
+      <div class="chapter-head">
+        <span class="chapter-kicker">03 · 无需公网 IP · GitHub 事件驱动 + 定时与回调</span>
+        <h2>新 Issue 一到自动修并提 PR，收尾顺手沉淀文档、迭代本地 Skill。</h2>
+        <p>只需填入一个 GitHub Token，MissionCrew 即可只读轮询指定仓库的新 Issue、评论、PR 与被 <code>@</code> 通知（有公网入口也支持独立 8322 端口验签 Webhook）。事件直接唤醒频道里的 Agent 无人值守修复，还能叠加 Cron 定时与角色自登记的一次性事件回调（<code>callback.create</code>）。</p>
+      </div>
+
+      <div class="mc-sim-wrap" data-live-demo="automation" aria-label="动态演示：GitHub 轮询事件自动唤醒 Agent 修复 Issue 并更新文档与本地 Skill">
+        <div class="mc-sim-chrome">
+          <span class="mc-sim-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mc-sim-url">GitHub 事件轮询 · # issue-231-退款库存回滚</span>
+          <span class="mc-sim-live"><i class="live-dot" aria-hidden="true"></i><span data-status>示例数据动态演示</span></span>
+        </div>
+        <div class="mc-ui">
+          <aside class="mc-ui-side" aria-hidden="true">
+            <div class="mc-ui-brand"><span class="mc-logo-sq">M</span><strong>MissionCrew</strong></div>
+            <div class="mc-ui-proj"><span>WebShop</span><span>⌄</span></div>
+            <div class="mc-ui-group">
+              <div class="mc-ui-label">频道 <span>3</span></div>
+              <div class="mc-ui-item"># general</div>
+              <div class="mc-ui-item"># feature-积分抵扣</div>
+              <div class="mc-ui-item active"># issue-231-退款库存</div>
+            </div>
+            <div class="mc-ui-group">
+              <div class="mc-ui-label">自动化</div>
+              <div class="mc-ui-item active">GitHub 事件自动处理</div>
+            </div>
+            <div class="mc-ui-group">
+              <div class="mc-ui-label">本地 SKILL</div>
+              <div class="mc-ui-item">code-review</div>
+              <div class="mc-ui-item">local-ci</div>
+            </div>
+          </aside>
+          <div class="mc-ui-main">
+            <div class="mc-ui-head">
+              <div>
+                <div class="mc-ui-title"><strong># issue-231-退款库存回滚</strong><span class="mc-badge-active">活跃</span></div>
+                <div class="mc-ui-sub">用途 GitHub Issue #231 自动处理频道 · 工作目录 ~/code/webshop</div>
+              </div>
+              <span class="mc-ws-pill" data-ws-badge>工作区 1</span>
+            </div>
+            <div class="mc-ui-stream" data-stream>
+              <div class="mc-msg agent" data-beat="0" data-status-text="GitHub 轮询捕捉新 Issue #231，自动唤醒 @claude">
+                <span class="mc-av auto" aria-hidden="true">S</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>automation:shop-auto:github-watch</strong><span>09:00 · GitHub 轮询触发</span></div>
+                  <p><span class="mc-mention orange">@claude</span> 收到 GitHub 新 Issue <strong>#231 退款成功后商品库存没有回滚</strong>。请按 <code>dev-workflow</code> 复现修复、跑通本地 <code>local-ci</code>，完成后写复盘文档并在 Issue 下回复。</p>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="1" data-thinking="@claude 派发 @codex 在独立 worktree 复现 #231…" data-status-text="@codex 在独立 Worktree 修复并创建 PR #233" data-ws="工作区 2 · fix/issue-231">
+                <span class="mc-av codex" aria-hidden="true">X</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@codex</strong><span>runtime=codex · 受 @claude 派发</span></div>
+                  <p>已复现并修复：<code>refunds/service.py</code> 的 <code>on_refund_succeeded()</code> 只更新了订单状态，漏调 <code>inventory.release()</code>（已补齐部分退款逐项回滚）。本地 <code>local-ci</code> 通过并新增 3 个回归用例，已创建 <strong>PR #233</strong>。</p>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="2" data-thinking="@kimi 复核 PR #233 边界测试…" data-status-text="@kimi 复核 3 组退款边界回归通过">
+                <span class="mc-av kimi" aria-hidden="true">K</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@kimi</strong><span>runtime=kimi</span></div>
+                  <p>已核对：全额退款、多次部分退款、重复回调幂等 3 组场景均覆盖通过，无回归风险。</p>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="3" data-thinking="@claude 正在调用 Agent Tool 发布文档并更新本地 code-review Skill…" data-status-text="Agent Tool 自动落盘文档与更新本地 Skill">
+                <span class="mc-av claude" aria-hidden="true">C</span>
+                <div class="mc-msg-body">
+                  <div class="mc-tool-card">
+                    <div class="mc-tool-head"><strong>MissionCrew Tool</strong><span>@claude · 2 次连续调用</span></div>
+                    <div class="mc-tool-line"><svg class="icon small"><use href="#check"/></svg><code>document.publish</code> → 写入 <span class="mc-doc-chip">reports/issue-231-refund.md</span></div>
+                    <div class="mc-tool-line"><svg class="icon small"><use href="#check"/></svg><code>skill.save</code> → 更新本地 <code>code-review</code>（补充退款路径检查库存回滚）</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mc-msg agent" data-beat="4" data-status-text="✓ Issue #231 无人值守闭环完成">
+                <span class="mc-av claude" aria-hidden="true">C</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@claude</strong><em class="mc-lead-tag">主控</em><span>09:11</span></div>
+                  <p>#231 已自动处理完成：1）修复与测试见 <strong>PR #233</strong>，已在 GitHub Issue 下回复进展；2）根因与验证沉淀至 <span class="mc-doc-chip">reports/issue-231-refund.md</span>；3）已更新本地 Skill <code>code-review</code>（保存在 <code>~/.missioncrew/</code>，绝不污染代码仓）。</p>
+                </div>
+              </div>
+            </div>
+            <div class="mc-ui-typing" data-typing aria-hidden="true"><span class="typing-dots"><i></i><i></i><i></i></span><span data-typing-text></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Zero-Pollution Project Workbench (Local Skills + Credentials + Mobile LAN) -->
+    <section id="workbench" class="mc-chapter alt-band">
+      <div class="section-width">
+        <div class="chapter-head">
+          <span class="chapter-kicker">04 · 完整工程工作台 · 绝不污染业务代码仓 + 手机随时跟进</span>
+          <h2>本地 Skill、文档与凭据独立版本管理，电脑跑着手机也能接着控。</h2>
+          <p>所有项目准则、本地 Skill（支持导入目录/ZIP 或由 Agent 自动更新）、项目文档和环境凭据（值不进 Prompt，消息与日志自动脱敏）全部存放在 <code>~/.missioncrew/</code> 并独立 Git 管理，绝不往业务仓库写入任何平台文件；需要外出时用 <code>--host 0.0.0.0</code> 在局域网手机上随时看进度、批权限、补一句指令。</p>
+        </div>
+
+        <!-- Live Demo 4A: Local Skills & Zero-Pollution Workbench -->
+        <div class="mc-sim-wrap" data-live-demo="skills" aria-label="动态演示：本地 Skill 目录、版本历史与业务仓零污染状态">
+          <div class="mc-sim-chrome">
+            <span class="mc-sim-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mc-sim-url">项目 Skills · ~/.missioncrew/projects/webshop/skills/</span>
+            <span class="mc-sim-live"><i class="live-dot" aria-hidden="true"></i><span data-status>独立 Git 版本管理</span></span>
+          </div>
+          <div class="mc-ui">
+            <aside class="mc-ui-side" aria-hidden="true">
+              <div class="mc-ui-brand"><span class="mc-logo-sq">M</span><strong>MissionCrew</strong></div>
+              <div class="mc-ui-proj"><span>WebShop</span><span>⌄</span></div>
+              <div class="mc-ui-group">
+                <div class="mc-ui-label">本地 SKILL <span>2</span></div>
+                <div class="mc-ui-item active">local-ci</div>
+                <div class="mc-ui-item">code-review</div>
+              </div>
+              <div class="mc-ui-group">
+                <div class="mc-ui-label">存储边界</div>
+                <div class="mc-ui-item">~/.missioncrew/</div>
+                <div class="mc-ui-item">业务仓 0 侵入</div>
+              </div>
+            </aside>
+            <div class="mc-ui-main">
+              <div class="mc-ui-head">
+                <div>
+                  <div class="mc-ui-title"><strong>项目 Skills —「webshop」</strong><span class="mc-badge-active">已启用</span></div>
+                  <div class="mc-ui-sub">直接投放目录 ~/.missioncrew/projects/webshop/skills · 放入含 SKILL.md 目录自动发现</div>
+                </div>
+                <span class="mc-ws-pill" data-ws-badge>v3 · Git 已记录</span>
+              </div>
+              <div class="mc-skills-body" data-stream>
+                <div class="mc-skill-tree" aria-hidden="true">
+                  <div class="mc-tree-title">文件树 · 2 个文件</div>
+                  <div class="mc-tree-path">~/.missioncrew/projects/webshop/skills/local-ci</div>
+                  <div class="mc-tree-item">▾ scripts/</div>
+                  <div class="mc-tree-item indent">run_ci.sh</div>
+                  <div class="mc-tree-item active">SKILL.md</div>
+                </div>
+                <div class="mc-skill-preview">
+                  <div class="mc-skill-kv" data-beat="0" data-status-text="本地 Skill 加载就绪，所有角色共享">
+                    <div><span>NAME</span><strong>local-ci</strong></div>
+                    <div><span>DESCRIPTION</span><strong>在本地跑完整 CI（lint、类型检查、单测），提交前必须通过</strong></div>
+                  </div>
+                  <div class="mc-skill-doc" data-beat="1" data-status-text="Agent 调用 local-ci 按步校验">
+                    <strong>Local CI</strong>
+                    <ol>
+                      <li><code>ruff check .</code></li>
+                      <li><code>mypy webshop/</code></li>
+                      <li><code>pytest -q</code></li>
+                    </ol>
+                  </div>
+                  <div class="mc-skill-diff" data-beat="2" data-status-text="@claude 自动补充 code-review 新规则并提交独立版本" data-ws="v4 · 业务仓 clean">
+                    <span class="mc-diff-badge">+ skill.save 自动演进</span>
+                    <p>已向 <code>code-review/SKILL.md</code> 追加：「退款与状态变更路径必须校验库存回滚与幂等性」。</p>
+                  </div>
+                  <div class="mc-skill-guard" data-beat="3" data-status-text="✓ 凭据隔离 + 业务代码仓零侵入确认">
+                    <span><svg class="icon small"><use href="#check"/></svg>业务代码仓 <code>git status</code>：零平台文件写入</span>
+                    <span><svg class="icon small"><use href="#check"/></svg>凭据环境 <code>GITHUB/TOKEN</code>：仅文件注入，日志自动脱敏</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="scenarios" class="mc-scenarios">
-      <div class="section-width">
-        <div class="playground-bar">
-          <div>
-            <h2>真实工作界面，四个高频场景。</h2>
-            <p class="playground-note">以下均为 MissionCrew 实际运行截图，点击下方图片可全屏放大查看细节。</p>
-          </div>
-          <div class="demo-tabs scenario-tabs" role="tablist" aria-label="切换 MissionCrew 实战场景">
-            <button type="button" role="tab" id="sc-tab-parallel" aria-selected="true" aria-controls="sc-panel-parallel" data-sc-tab="parallel">无主控并行</button>
-            <button type="button" role="tab" id="sc-tab-workflow" aria-selected="false" aria-controls="sc-panel-workflow" data-sc-tab="workflow">有主控流水线</button>
-            <button type="button" role="tab" id="sc-tab-github" aria-selected="false" aria-controls="sc-panel-github" data-sc-tab="github">GitHub 自动修 Issue</button>
-            <button type="button" role="tab" id="sc-tab-skills" aria-selected="false" aria-controls="sc-panel-skills" data-sc-tab="skills">本地 Skill 与手机</button>
-          </div>
         </div>
 
-        <article id="sc-panel-parallel" class="scenario-panel" role="tabpanel" aria-labelledby="sc-tab-parallel">
-          <div class="scenario-copy">
-            <span class="tiny-label dark-pill">默认开箱 · 无主控模式</span>
-            <h3>同时 @ 多个模型并行排查，再无缝接力修复与测试。</h3>
-            <p>首次扫描本机 CLI 后自动建好平等角色。输入 <code>@</code> 一次选中多个模型即可各自并行回答，所有角色共享频道历史。</p>
-            <ol class="scenario-list">
-              <li>同时 <code>@claude</code> 和 <code>@codex</code> 排查订单接口变慢，两边分别发现 N+1 查询与缺失索引。</li>
-              <li><code>@claude</code> 吸收双方结论直接完成修复并写迁移脚本，无需人来回转述。</li>
-              <li><code>@codex</code> 交叉检视指出并发建索引注意点，<code>@kimi</code> 补齐 4 组边界回归用例。</li>
-            </ol>
-            <p class="zoom-tip"><svg class="icon small"><use href="#zoom"/></svg>点击下方截图可放大查看完整对话</p>
+        <!-- Live Demo 4B: Mobile LAN Companion -->
+        <div class="mc-mobile-showcase">
+          <div class="mc-mobile-copy">
+            <span class="chapter-kicker">手机局域网续控</span>
+            <h3>电脑在跑，手机随时看进度、批权限、补一句。</h3>
+            <p>用 <code>mc start --host 0.0.0.0</code> 启动后，同一局域网下手机浏览器打开自动切换移动端布局（平台无认证，仅建议在可信局域网开启）。</p>
           </div>
-          <div class="scenario-media">
-            <button class="shot-frame" type="button" data-zoom-src="../assets/images/missioncrew/multi-agent.jpg" data-zoom-caption="无主控模式：同时 @claude、@codex 并行排查订单接口变慢，再接力修复、检视与 @kimi 补回归测试" aria-label="放大查看无主控模式实拍截图">
-              <img src="../assets/images/missioncrew/multi-agent.jpg" alt="无主控模式截图：同时 @claude、@codex 排查问题，再接力修复、检视与补回归测试" width="1920" height="1995">
-            </button>
+          <div class="mc-phone-frame" data-live-demo="mobile" aria-label="动态演示：手机局域网实时查看多 Agent 协作进展">
+            <div class="mc-phone-top">
+              <span class="mc-logo-sq small">M</span>
+              <strong>MissionCrew</strong>
+              <span class="mc-phone-lan" data-status>局域网同步中</span>
+            </div>
+            <div class="mc-phone-chan"><strong># 订单接口变慢</strong><span class="mc-badge-active">活跃</span></div>
+            <div class="mc-phone-stream" data-stream>
+              <div class="mc-msg human compact" data-beat="0" data-status-text="局域网同步频道消息">
+                <div class="mc-bubble-human">
+                  <p><span class="mc-mention orange">@claude</span> <span class="mc-mention blue">@codex</span> 看看 <code>/api/orders</code> P99 涨到 2s 的原因</p>
+                </div>
+              </div>
+              <div class="mc-msg agent compact" data-beat="1" data-thinking="@claude 正在手机端推送结论…" data-status-text="@claude 已推送定位结果">
+                <span class="mc-av claude" aria-hidden="true">C</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@claude</strong><span>10:14</span></div>
+                  <p>定位到 <code>order.items</code> 懒加载触发 N+1 查询，建议改 <code>selectinload</code>。</p>
+                </div>
+              </div>
+              <div class="mc-msg agent compact" data-beat="2" data-thinking="@codex 同步推送修复进展…" data-status-text="✓ 手机端随时补一句或批权限">
+                <span class="mc-av codex" aria-hidden="true">X</span>
+                <div class="mc-msg-body">
+                  <div class="mc-msg-meta"><strong>@codex</strong><span>10:15</span></div>
+                  <p>已补索引迁移并跑通 <code>local-ci</code>，P99 降到 140ms，等你验收。</p>
+                </div>
+              </div>
+            </div>
+            <div class="mc-ui-typing compact" data-typing aria-hidden="true"><span class="typing-dots"><i></i><i></i><i></i></span><span data-typing-text></span></div>
+            <div class="mc-phone-input" aria-hidden="true"><span>@claude @codex 补一句指令…</span><span class="mc-send-btn">发送</span></div>
           </div>
-        </article>
-
-        <article id="sc-panel-workflow" class="scenario-panel" role="tabpanel" aria-labelledby="sc-tab-workflow" hidden>
-          <div class="scenario-copy">
-            <span class="tiny-label dark-pill">可选开启 · 有主控 + 流程准则</span>
-            <h3>一句话提需求，主控按准则自动拆解、评审、返工与交付。</h3>
-            <p>在项目设置里指定一个角色为主控，用自然语言让它把研发流程写成准则 <code>dev-workflow</code>，此后提需求不再需要手动 <code>@</code> 任何人。</p>
-            <ol class="scenario-list">
-              <li><code>@claude</code>（主控）接单后按准则派发 <code>@codex</code> 在独立 Worktree 实现并跑通本地 <code>local-ci</code>。</li>
-              <li>主控自动派发 <code>@antigravity</code> 按 <code>code-review</code> 评审，检出浮点精度问题后自动打回 <code>@codex</code> 修复。</li>
-              <li><code>@kimi</code> 补齐回归用例，主控汇总创建 PR 并将方案与验证结论写入项目文档库。</li>
-            </ol>
-            <p class="zoom-tip"><svg class="icon small"><use href="#zoom"/></svg>点击下方截图可放大查看完整流程</p>
-          </div>
-          <div class="scenario-media">
-            <button class="shot-frame" type="button" data-zoom-src="../assets/images/missioncrew/workflow.jpg" data-zoom-caption="有主控模式：@claude 按 dev-workflow 依次派发 @codex 实现、@antigravity 评审打回修复、@kimi 补测并汇总 PR 与文档" aria-label="放大查看有主控自动流水线截图">
-              <img src="../assets/images/missioncrew/workflow.jpg" alt="有主控模式截图：@claude 主控按准则派发开发、评审打回修复、测试并汇总 PR 与文档" width="1920" height="2294" loading="lazy">
-            </button>
-          </div>
-        </article>
-
-        <article id="sc-panel-github" class="scenario-panel" role="tabpanel" aria-labelledby="sc-tab-github" hidden>
-          <div class="scenario-copy">
-            <span class="tiny-label dark-pill">无需公网 IP · GitHub 事件轮询</span>
-            <h3>新 Issue 一到自动修，收尾顺手沉淀文档、迭代本地 Skill。</h3>
-            <p>在全局凭据填入 <code>GITHUB</code> Token 并新建轮询来源，再让 Agent 写一行订阅脚本，即可把仓库事件直接送到频道。</p>
-            <ol class="scenario-list">
-              <li>轮询捕捉到新 Issue #231，自动唤醒 <code>@claude</code> 调度 <code>@codex</code> 在独立 Worktree 复现修复并提 PR #233。</li>
-              <li><code>@kimi</code> 核对全额/部分/并发退款 3 组边界回归全部通过，主控在原 Issue 回复进展。</li>
-              <li>收尾自动调用平台工具写复盘文档，并把本次踩坑更新进本地 <code>code-review</code> Skill，下次评审自动避坑。</li>
-            </ol>
-            <p class="zoom-tip"><svg class="icon small"><use href="#zoom"/></svg>点击下方截图可放大查看自动化记录</p>
-          </div>
-          <div class="scenario-media">
-            <button class="shot-frame" type="button" data-zoom-src="../assets/images/missioncrew/auto-dispatch.jpg" data-zoom-caption="GitHub 事件自动唤醒 @claude：协调 @codex 修复提 PR #233、@kimi 验证，收尾发布项目文档并更新本地 code-review Skill" aria-label="放大查看 GitHub 事件自动修 Issue 截图">
-              <img src="../assets/images/missioncrew/auto-dispatch.jpg" alt="GitHub 事件自动化截图：自动唤醒 Agent 修复 Issue、提 PR、沉淀文档并更新本地 Skill" width="1920" height="1958" loading="lazy">
-            </button>
-          </div>
-        </article>
-
-        <article id="sc-panel-skills" class="scenario-panel" role="tabpanel" aria-labelledby="sc-tab-skills" hidden>
-          <div class="scenario-copy">
-            <span class="tiny-label dark-pill">本地沉淀 · 移动续控</span>
-            <h3>本地 Skill 独立版本管理，电脑跑着手机随时跟进。</h3>
-            <p>所有项目准则、本地 Skill 与文档都存在 <code>~/.missioncrew/</code> 并独立 Git 追踪，支持导入目录/ZIP、历史对比与回滚，绝不写入业务仓库。</p>
-            <ol class="scenario-list">
-              <li>内置 Skill 文件树浏览、编辑与版本历史，例如把本地 <code>local-ci</code> 检查沉淀下来供所有角色复用。</li>
-              <li>启动时加 <code>--host 0.0.0.0</code>，同一局域网下手机浏览器自动切移动端布局。</li>
-              <li>随时在手机上看进展、批权限或补一句指令（平台无认证，仅建议在可信局域网开启）。</li>
-            </ol>
-            <p class="zoom-tip"><svg class="icon small"><use href="#zoom"/></svg>点击下方任意截图可放大查看</p>
-          </div>
-          <div class="scenario-media dual-media">
-            <button class="shot-frame" type="button" data-zoom-src="../assets/images/missioncrew/skills.jpg" data-zoom-caption="本地 Skills 页面：local-ci 等项目规范统一存放在 ~/.missioncrew/，支持文件树与 Git 版本管理，不污染代码仓" aria-label="放大查看本地 Skills 管理页面截图">
-              <img src="../assets/images/missioncrew/skills.jpg" alt="本地 Skills 管理页面截图：存放在 ~/.missioncrew/，支持版本历史，不污染代码仓" width="1920" height="1230" loading="lazy">
-            </button>
-            <button class="shot-frame mobile-frame" type="button" data-zoom-src="../assets/images/missioncrew/mobile.jpg" data-zoom-caption="手机局域网访问：自动切换移动端布局，随时查看 @claude、@codex、@kimi 协作进展并补发指令" aria-label="放大查看手机端局域网协作截图">
-              <img src="../assets/images/missioncrew/mobile.jpg" alt="手机端访问同一个频道，随时查看多 Agent 协作进展" width="585" height="1266" loading="lazy">
-            </button>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
+    <!-- Chapter 5: Supported 13 CLIs + Custom API -->
     <section id="runtimes" class="mc-runtimes section-width">
       <div class="section-heading">
-        <h2>支持的本地 Agent 与接入方式</h2>
-        <p>在「全局设置」点一次「重新检测」即可自动扫描本机 PATH，直接复用已有登录态；也可通过 <code>pi</code> 接入自定义 API。</p>
+        <h2>支持的 13 款本地 Agent CLI 与自定义 API</h2>
+        <p>在「全局设置」点一次「重新检测」即可自动扫描本机 PATH，直接复用已有登录态；也可通过 <code>pi</code> 接入 OpenAI / Anthropic 兼容的自定义 API。</p>
       </div>
       <div class="runtime-tiers">
         <article class="tier-row">
@@ -299,6 +600,7 @@
       </div>
     </section>
 
+    <!-- Chapter 6: Quick Start -->
     <section id="install" class="mc-install section-width">
       <div class="section-heading">
         <h2>快速上手</h2>
@@ -346,15 +648,7 @@ mc start --open</code></pre>
     <a href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">在 GitHub 查看 MissionCrew<svg class="icon small"><use href="#external"/></svg></a>
   </footer>
 
-  <dialog id="lightbox" class="lightbox" aria-label="查看实拍大图">
-    <div class="lightbox-bar">
-      <span id="lightbox-caption"></span>
-      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭大图"><svg class="icon small"><use href="#close"/></svg><span>关闭</span></button>
-    </div>
-    <div class="lightbox-stage"><img id="lightbox-img" src="" alt=""></div>
-  </dialog>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <noscript><div class="noscript">产品介绍、截图与安装命令均可直接浏览；启用 JavaScript 后可操作在线演示、切换场景标签与一键复制。</div></noscript>
+  <noscript><div class="noscript">全部特性说明、界面示例与安装命令均可直接浏览；启用 JavaScript 后可查看实时滚动动态演示与一键复制。</div></noscript>
 </body>
 </html>

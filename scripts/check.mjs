@@ -11,7 +11,7 @@ function checkPage(relPath) {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(ids).size, ids.length, `${relPath}: HTML IDs must be unique`);
 
-  for (const [, link] of html.matchAll(/(?:href|src|data-zoom-src)="([^"]+)"/g)) {
+  for (const [, link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (!link) continue;
     if (link.startsWith('#')) {
       if (link.length > 1) assert(ids.includes(link.slice(1)), `${relPath}: Missing anchor ${link}`);
@@ -44,8 +44,10 @@ for (const [, link] of css.matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)) {
 assert(indexHtml.includes('./missioncrew/'), 'Homepage must link to MissionCrew page');
 assert(indexHtml.includes('./witden/'), 'Homepage must link to witden page');
 assert(!indexHtml.includes('id="mission-run"'), 'Interactive demos belong on product pages, not homepage');
-assert(mcHtml.includes('使用示例数据的交互演示'), 'MissionCrew demo must be clearly labeled');
-assert(mcHtml.includes('../assets/images/missioncrew/chat.jpg'), 'MissionCrew page must include real screenshots');
+assert(mcHtml.includes('使用示例数据的动态演示'), 'MissionCrew dynamic demo must be labeled');
+assert(!mcHtml.includes('<select'), 'MissionCrew page must not have dropdown selectors');
+assert(!mcHtml.includes('role="tablist"'), 'MissionCrew page must not use tabs between features');
+assert(!mcHtml.includes('.jpg'), 'MissionCrew page must use live dynamic demos instead of static screenshots');
 assert(witdenHtml.includes('使用示例数据的交互演示'), 'witden demo must be clearly labeled');
 assert(css.includes('prefers-reduced-motion'), 'Reduced motion must be supported');
 for (const product of ['MissionCrew', 'witden', 'ShellGate', 'DockGate', 'shell-policy', 'corespec']) {
@@ -53,4 +55,4 @@ for (const product of ['MissionCrew', 'witden', 'ShellGate', 'DockGate', 'shell-
 }
 assert(statSync(resolve(root, 'assets/fonts/SpaceGrotesk.ttf')).size > 1000, 'SpaceGrotesk font is not a valid asset');
 assert(statSync(resolve(root, 'assets/fonts/NotoSansSC.woff2')).size > 10000, 'NotoSansSC font is not a valid asset');
-console.log('三页资源路径、跨页链接、页面锚点、仓库入口和动态效果设置检查通过。');
+console.log('三页资源路径、跨页链接、页面锚点、仓库入口和动态演示检查通过。');
