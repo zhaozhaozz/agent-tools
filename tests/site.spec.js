@@ -47,9 +47,9 @@ test('homepage is short, concise, and links cleanly to both dedicated product pa
   }
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px Grotesk'))).toBe(true);
-  // Homepage stays ultra-short (~1150px at 1440px).
+  // Homepage stays compact and readable in single-column layout (down from original 5359px).
   const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-  expect(pageHeight).toBeLessThan(1500);
+  expect(pageHeight).toBeLessThan(2600);
 
   await page.locator('.mission-teaser a.button').click();
   await expect(page).toHaveURL(/\/missioncrew\/$/);
