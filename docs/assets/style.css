@@ -84,8 +84,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .tiny-label{font-size:13px;border:1px solid #b5c3ae;border-radius:5px;padding:5px 11px;white-space:nowrap;color:#334a3e}
 .mission-teaser .tiny-label{border-color:#5a7567;color:#d6e5d6}
 .tiny-label.dark-pill{background:#e8eee3;border-color:#c6d3bd;color:#274435}
-.scene-line{font-size:18px;line-height:1.72;color:var(--ink);max-width:780px}
-.mission-teaser .scene-line{color:#f0f7f0}
+.card-headline{font-size:26px;font-weight:600;line-height:1.38;letter-spacing:-.025em;color:var(--ink);margin-bottom:14px;max-width:780px}
+.mission-teaser .card-headline{color:#fff}
+.scene-line{font-size:17px;line-height:1.72;color:var(--body);max-width:780px}
+.scene-line strong{color:var(--ink)}
+.mission-teaser .scene-line{color:#d9e8dc}
+.mission-teaser .scene-line strong{color:var(--lime)}
 .teaser-points{margin:20px 0 28px;padding-left:22px;font-size:16px;line-height:1.85;color:#2b4338;display:flex;flex-direction:column;gap:9px;max-width:780px}
 .mission-teaser .teaser-points{color:#d3e2d5}
 .card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;width:100%}
@@ -109,7 +113,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .docker-symbol{color:#346c6b}
 .policy-symbol{color:#75603e}
 .spec-symbol{color:#5e5a75}
-.tool-scene{font-size:16px;line-height:1.7;color:var(--body)}
+.tool-headline{font-size:18.5px;font-weight:600;line-height:1.45;letter-spacing:-.015em;color:var(--ink)}
+.tool-scene{font-size:15.5px;line-height:1.7;color:var(--body)}
 .tool-scene strong{color:var(--ink);font-weight:600}
 .tool-tags{display:flex;flex-wrap:wrap;gap:9px;padding-top:4px}
 .tool-tags span{font-size:13px;color:#354b37;background:#eff3ea;border-radius:5px;padding:5px 11px}
@@ -397,7 +402,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .product-teaser,.pillar-card,.tool-card,.choice-grid article{padding:24px 20px}
   .product-logotype{font-size:26px}
   .witden-logo{font-size:30px}
-  .scene-line{font-size:16px}
+  .card-headline{font-size:21px;margin-bottom:10px}
+  .tool-headline{font-size:16.5px}
+  .scene-line{font-size:15.5px}
   .teaser-points,.tool-scene,.pillar-card p,.scenario-copy>p,.scenario-list,.choice-grid>article>p{font-size:14.5px}
   .compact-heading h2,.section-heading h2,.playground-bar h2{font-size:26px}
   .demo-guide{grid-template-columns:1fr}
