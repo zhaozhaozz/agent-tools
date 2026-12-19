@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <meta name="description" content="MissionCrew 把本机已安装的 13 款 Agent CLI 组成真正会协作的研发团队：复用现有订阅、不污染业务代码仓、支持无主控/有主控与 GitHub 事件自动修 Issue。">
+  <meta property="og:title" content="MissionCrew · 把本机 Agent CLI 组成一支研发团队">
+  <meta property="og:description" content="复用 Claude Code、Codex、Antigravity、Kimi 等本地 Agent 与现有订阅，同频道协作开发，准则、Skill 与文档全存 ~/.missioncrew/，零侵入业务仓。">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light">
+  <title>MissionCrew · 把本机 Agent CLI 组成一支研发团队</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/NotoSansSC.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="module" src="../assets/missioncrew.js"></script>
+</head>
+<body class="mc-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M15 6V3H3v12h3"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 20c-4 1-4-2-6-2m12 4v-4c.1-1-.3-1.8-1-2.3 3.3-.4 6.8-1.6 6.8-7.3A5.7 5.7 0 0 0 19.3 4 5.3 5.3 0 0 0 19.2.2S18 0 15 1.8a13.6 13.6 0 0 0-6 0C6 0 4.8.2 4.8.2A5.3 5.3 0 0 0 4.7 4a5.7 5.7 0 0 0-1.5 4.1c0 5.7 3.5 6.9 6.8 7.3-.7.5-1.1 1.3-1 2.3V22" transform="translate(1 1) scale(.9)"/></symbol>
+  </defs></svg>
+
+  <header class="header">
+    <a class="brand" href="../" aria-label="返回 Agent Tools 首页"><img src="../assets/favicon.svg" width="30" height="30" alt=""><span>agent<span class="brand-light">tools</span><span class="brand-dot">.</span></span></a>
+    <nav class="nav" aria-label="MissionCrew 页面导航">
+      <a href="../">返回总览</a>
+      <a href="#pillars">核心优势</a>
+      <a href="#scenarios">实战场景</a>
+      <a href="#runtimes">支持 CLI</a>
+      <a href="#install">快速上手</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#github"/></svg><span>GitHub</span><svg class="icon small"><use href="#external"/></svg></a>
+  </header>
+
+  <main id="main">
+    <section class="mc-hero section-width">
+      <div class="mc-hero-copy">
+        <span class="mc-eyebrow">MissionCrew · 开源 MIT · 本机运行</span>
+        <h1>把本机 Agent CLI，<br>组成一支<span class="hero-accent">研发团队<span class="accent-line"></span></span>。</h1>
+        <p class="hero-intro">直接使用你本机已登录的 <strong>Claude Code、Codex、Antigravity、Grok、Cursor、Kimi</strong> 等本地 Agent 与现有订阅（零额外 API 加价），在一个频道里 <code>@</code> 一下协同排查、开发、评审与测试；准则、本地 Skill 与文档库全存 <code>~/.missioncrew/</code>，<strong>绝不污染业务代码仓</strong>。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#install">30 秒安装上手<svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="button outline" href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">GitHub 仓库<svg class="icon small"><use href="#external"/></svg></a>
+          <a class="text-link" href="../#missioncrew">在线交互演示<svg class="icon"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="mc-stats">
+          <div><strong>13 款 CLI + pi</strong><span>复用本机订阅与自定义 API</span></div>
+          <div><strong>0 侵入代码仓</strong><span>配置与文档独立 Git 管理</span></div>
+          <div><strong>5 家限额监控</strong><span>额度用尽自动停用与恢复</span></div>
+        </div>
+      </div>
+
+      <figure class="mc-hero-shot">
+        <div class="window-top">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>MissionCrew <span class="window-path">/ # issue-142-优惠券叠加</span></span>
+          <button class="shot-zoom-btn" type="button" data-zoom-src="../assets/images/missioncrew/chat.jpg" data-zoom-caption="同一频道内 @claude、@codex 并行排查与修复、@kimi 补回归测试，结论沉淀进项目文档" aria-label="放大查看 MissionCrew 主界面实拍截图"><svg class="icon small"><use href="#zoom"/></svg><span>放大</span></button>
+        </div>
+        <button class="shot-trigger" type="button" data-zoom-src="../assets/images/missioncrew/chat.jpg" data-zoom-caption="同一频道内 @claude、@codex 并行排查与修复、@kimi 补回归测试，结论沉淀进项目文档" aria-label="点击放大查看 MissionCrew 频道协作截图">
+          <img src="../assets/images/missioncrew/chat.jpg" alt="MissionCrew 实拍界面：在同一个频道里 @claude、@codex 并行排查与修复、@kimi 补回归测试，结论沉淀进项目文档" width="1920" height="1590">
+        </button>
+        <figcaption>按话题分频道：同一频道内 @claude、@codex 并行排查与修复、@kimi 补回归测试。</figcaption>
+      </figure>
+    </section>
+
+    <section id="pillars" class="mc-pillars section-width">
+      <div class="section-heading">
+        <h2>为什么用 MissionCrew</h2>
+        <p>不重写模型、不额外收费、不往业务仓库塞文件，只把多 Agent 协作最琐碎的环节接顺。</p>
+      </div>
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">01</span>
+          <h3>复用本地 Agent 与现有订阅，零二次收费</h3>
+          <p>直接调度本机已安装的 13 款 Agent CLI 与已有订阅，也支持通过 <code>pi</code> 接入 OpenAI / Anthropic 兼容的自定义 API。一个需求一个频道，所有 Agent 共读频道历史，告别在多个终端间复制粘贴；支持手机局域网续控与 5 家账户限额自动启停。</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">02</span>
+          <h3>全流程工程工作台，绝不污染业务代码仓</h3>
+          <p>每个项目自带版本化的<strong>开发/流程准则</strong>、<strong>本地 Skill 包</strong>（导入目录 / ZIP 或由 Agent 编写）、<strong>文档库</strong>、<strong>环境化凭据</strong>（不进 Prompt、日志自动脱敏）以及多仓库目录与 <strong>Git Worktree</strong> Diff 预览。全部存在 <code>~/.missioncrew/</code>，业务仓零侵入，且都能用自然语言让 Agent 维护。</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">03</span>
+          <h3>无主控 / 有主控双模式，协作方式随时切</h3>
+          <p>首次检测即按本机 CLI 名称建好平等默认角色（<code>@claude</code>、<code>@codex</code>、<code>@kimi</code>），开箱即可像技术群聊一样同时 <code>@</code> 多模型并行排查与互相 Review；需要全自动流水线时指定主控并写下流程准则，一句话提需求自动拆解、派发、打回返工到交付。</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">04</span>
+          <h3>GitHub 事件驱动 + 定时回调，无人值守闭环</h3>
+          <p>无需公网 IP 与 Webhook 配置，只需填入 GitHub Token 即可只读轮询指定仓库的新 Issue、评论、PR 与被 <code>@</code> 通知（有公网也支持独立 8322 端口验签 Webhook）。事件直接唤醒频道 Agent 在独立 Worktree 修复、跑本地 Skill、提 PR，并自动沉淀文档与更新本地 Skill。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scenarios" class="mc-scenarios">
+      <div class="section-width">
+        <div class="playground-bar">
+          <div>
+            <h2>真实工作界面，四个高频场景。</h2>
+            <p class="playground-note">以下均为 MissionCrew 实际运行截图，点击右侧图片可全屏放大查看细节。</p>
+          </div>
+          <div class="demo-tabs scenario-tabs" role="tablist" aria-label="切换 MissionCrew 实战场景">
+            <button role="tab" id="sc-tab-parallel" aria-selected="true" aria-controls="sc-panel-parallel" data-sc-tab="parallel">无主控并行</button>
+            <button role="tab" id="sc-tab-workflow" aria-selected="false" aria-controls="sc-panel-workflow" data-sc-tab="workflow">有主控流水线</button>
+            <button role="tab" id="sc-tab-github" aria-selected="false" aria-controls="sc-panel-github" data-sc-tab="github">GitHub 自动修 Issue</button>
+            <button role="tab" id="sc-tab-skills" aria-selected="false" aria-controls="sc-panel-skills" data-sc-tab="skills">本地 Skill 与手机</button>
+          </div>
+        </div>
+
+        <article id="sc-panel-parallel" class="scenario-panel" role="tabpanel" aria-labelledby="sc-tab-parallel">
+          <div class="scenario-copy">
+            <span class="tiny-label dark-pill">默认开箱 · 无主控模式</span>
+            <h3>同时 @ 多个模型并行排查，再无缝接力修复与测试。</h3>
+            <p>首次扫描本机 CLI 后自动建好平等角色。输入 <code>@</code> 一次选中多个模型即可各自并行回答，所有角色共享频道历史。</p>
+            <ol class="scenario-list">
+              <li>同时 <code>@claude</code> 和 <code>@codex</code> 排查订单接口变慢，两边分别发现 N+1 查询与缺失索引。</li>
+              <li><code>@claude</code> 吸收双方结论直接完成修复并写迁移脚本，无需人来回转述。</li>
+              <li><code>@codex</code> 交叉检视指出并发建索引注意点，<code>@kimi</code> 补齐 4 组边界回归用例。</li>
+            </ol>
+            <p class="zoom-tip"><svg class="icon small"><use href="#zoom"/></svg>点击右侧截图可放大查看完整对话</p>
+          </div>
+          <div class="scenario-media">
+            <button class="shot-frame" type="button" data-zoom-src="../assets/images/missioncrew/multi-agent.jpg" data-zoom-caption="无主控模式：同时 @claude、@codex 并行排查订单接口变慢，再接力修复、检视与 @kimi 补回归测试" aria-label="放大查看无主控模式实拍截图">
+              <img src="../assets/images/missioncrew/multi-agent.jpg" alt="无主控模式截图：同时 @claude、@codex 排查问题，再接力修复、检视与补回归测试" width="1920" height="1995" loading="lazy">
+            </button>
+          </div>
+        </article>
+
+        <article id="sc-panel-workflow" class="scenario-panel" role="tabpanel" aria-labelledby="sc-tab-workflow" hidden>
+          <div class="scenario-copy">
+            <span class="tiny-label dark-pill">可选开启 · 有主控 + 流程准则</span>
+            <h3>一句话提需求，主控按准则自动拆解、评审、返工与交付。</h3>
+            <p>在项目设置里指定一个角色为主控，用自然语言让它把研发流程写成准则 <code>dev-workflow</code>，此后提需求不再需要手动 <code>@</code> 任何人。</p>
+            <ol class="scenario-list">
+              <li><code>@claude</code>（主控）接单后按准则派发 <code>@codex</code> 在独立 Worktree 实现并跑通本地 <code>local-ci</code>。</li>
+              <li>主控自动派发 <code>@antigravity</code> 按 <code>code-review</code> 评审，检出浮点精度问题后自动打回 <code>@codex</code> 修复。</li>
+              <li><code>@kimi</code> 补齐回归用例，主控汇总创建 PR 并将方案与验证结论写入项目文档库。</li>
+            </ol>
+            <p class="zoom-tip"><svg class="icon small"><use href="#zoom"/></svg>点击右侧截图可放大查看完整流程</p>
+          </div>
+          <div class="scenario-media">
+            <button class="shot-frame" type="button" data-zoom-src="../assets/images/missioncrew/workflow.jpg" data-zoom-caption="有主控模式：@claude 按 dev-workflow 依次派发 @codex 实现、@antigravity 评审打回修复、@kimi 补测并汇总 PR 与文档" aria-label="放大查看有主控自动流水线截图">
+              <img src="../assets/images/missioncrew/workflow.jpg" alt="有主控模式截图：@claude 主控按准则派发开发、评审打回修复、测试并汇总 PR 与文档" width="1920" height="2294" loading="lazy">
+            </button>
+          </div>
+        </article>
+
+        <article id="sc-panel-github" class="scenario-panel" role="tabpanel" aria-labelledby="sc-tab-github" hidden>
+          <div class="scenario-copy">
+            <span class="tiny-label dark-pill">无需公网 IP · GitHub 事件轮询</span>
+            <h3>新 Issue 一到自动修，收尾顺手沉淀文档、迭代本地 Skill。</h3>
+            <p>在全局凭据填入 <code>GITHUB</code> Token 并新建轮询来源，再让 Agent 写一行订阅脚本，即可把仓库事件直接送到频道。</p>
+            <ol class="scenario-list">
+              <li>轮询捕捉到新 Issue #231，自动唤醒 <code>@claude</code> 调度 <code>@codex</code> 在独立 Worktree 复现修复并提 PR #233。</li>
+              <li><code>@kimi</code> 核对全额/部分/并发退款 3 组边界回归全部通过，主控在原 Issue 回复进展。</li>
+              <li>收尾自动调用平台工具写复盘文档，并把本次踩坑更新进本地 <code>code-review</code> Skill，下次评审自动避坑。</li>
+            </ol>
+            <p class="zoom-tip"><svg class="icon small"><use href="#zoom"/></svg>点击右侧截图可放大查看自动化记录</p>
+          </div>
+          <div class="scenario-media">
+            <button class="shot-frame" type="button" data-zoom-src="../assets/images/missioncrew/auto-dispatch.jpg" data-zoom-caption="GitHub 事件自动唤醒 @claude：协调 @codex 修复提 PR #233、@kimi 验证，收尾发布项目文档并更新本地 code-review Skill" aria-label="放大查看 GitHub 事件自动修 Issue 截图">
+              <img src="../assets/images/missioncrew/auto-dispatch.jpg" alt="GitHub 事件自动化截图：自动唤醒 Agent 修复 Issue、提 PR、沉淀文档并更新本地 Skill" width="1920" height="1958" loading="lazy">
+            </button>
+          </div>
+        </article>
+
+        <article id="sc-panel-skills" class="scenario-panel" role="tabpanel" aria-labelledby="sc-tab-skills" hidden>
+          <div class="scenario-copy">
+            <span class="tiny-label dark-pill">本地沉淀 · 移动续控</span>
+            <h3>本地 Skill 独立版本管理，电脑跑着手机随时跟进。</h3>
+            <p>所有项目准则、本地 Skill 与文档都存在 <code>~/.missioncrew/</code> 并独立 Git 追踪，支持导入目录/ZIP、历史对比与回滚，绝不写入业务仓库。</p>
+            <ol class="scenario-list">
+              <li>内置 Skill 文件树浏览、编辑与版本历史，例如把本地 <code>local-ci</code> 检查沉淀下来供所有角色复用。</li>
+              <li>启动时加 <code>--host 0.0.0.0</code>，同一局域网下手机浏览器自动切移动端布局。</li>
+              <li>随时在手机上看进展、批权限或补一句指令（平台无认证，仅建议在可信局域网开启）。</li>
+            </ol>
+            <p class="zoom-tip"><svg class="icon small"><use href="#zoom"/></svg>点击右侧任意截图可放大查看</p>
+          </div>
+          <div class="scenario-media dual-media">
+            <button class="shot-frame" type="button" data-zoom-src="../assets/images/missioncrew/skills.jpg" data-zoom-caption="本地 Skills 页面：local-ci 等项目规范统一存放在 ~/.missioncrew/，支持文件树与 Git 版本管理，不污染代码仓" aria-label="放大查看本地 Skills 管理页面截图">
+              <img src="../assets/images/missioncrew/skills.jpg" alt="本地 Skills 管理页面截图：存放在 ~/.missioncrew/，支持版本历史，不污染代码仓" width="1920" height="1230" loading="lazy">
+            </button>
+            <button class="shot-frame mobile-frame" type="button" data-zoom-src="../assets/images/missioncrew/mobile.jpg" data-zoom-caption="手机局域网访问：自动切换移动端布局，随时查看 @claude、@codex、@kimi 协作进展并补发指令" aria-label="放大查看手机端局域网协作截图">
+              <img src="../assets/images/missioncrew/mobile.jpg" alt="手机端访问同一个频道，随时查看多 Agent 协作进展" width="585" height="1266" loading="lazy">
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="runtimes" class="mc-runtimes section-width">
+      <div class="section-heading">
+        <h2>支持的本地 Agent 与接入方式</h2>
+        <p>在「全局设置」点一次「重新检测」即可自动扫描本机 PATH，直接复用已有登录态；也可通过 <code>pi</code> 接入自定义 API。</p>
+      </div>
+      <div class="runtime-tiers">
+        <article class="tier-row">
+          <div class="tier-head"><strong>原生协议</strong><span>结构化事件 · 会话恢复 · 推理力度</span></div>
+          <div class="cli-chips">
+            <span><code>claude</code> Claude Code</span>
+            <span><code>codex</code> OpenAI Codex</span>
+            <span><code>agy</code> Antigravity CLI</span>
+            <span><code>pi</code> 自定义 OpenAI / Anthropic API</span>
+          </div>
+        </article>
+        <article class="tier-row">
+          <div class="tier-head"><strong>ACP stdio</strong><span>长驻 JSON-RPC 会话池 · 自动应答权限</span></div>
+          <div class="cli-chips">
+            <span><code>grok</code> Grok Build</span>
+            <span><code>copilot</code> GitHub Copilot</span>
+            <span><code>kimi</code> Kimi CLI</span>
+            <span><code>kiro-cli</code> Kiro</span>
+            <span><code>qodercli</code> Qoder</span>
+            <span><code>traecli</code> Trae</span>
+          </div>
+        </article>
+        <article class="tier-row">
+          <div class="tier-head"><strong>打印模式</strong><span>内置命令模板 · 支持会话续接</span></div>
+          <div class="cli-chips">
+            <span><code>opencode</code> OpenCode</span>
+            <span><code>cursor-agent</code> Cursor</span>
+            <span><code>codebuddy</code> CodeBuddy</span>
+          </div>
+        </article>
+      </div>
+      <div class="feature-line mc-runtime-notes">
+        <span><svg class="icon"><use href="#check"/></svg>5 家限额窗口监控（Codex / Claude / Antigravity / Kimi / Grok）</span>
+        <span><svg class="icon"><use href="#check"/></svg>自然语言经 Agent Tool 维护所有资源</span>
+        <span><svg class="icon"><use href="#check"/></svg>内置守护进程与崩溃熔断，无需 pm2</span>
+      </div>
+    </section>
+
+    <section id="install" class="mc-install section-width">
+      <div class="section-heading">
+        <h2>快速上手</h2>
+        <p>只需要 <code>uv</code>（自动准备 Python 3.10+）与本机至少一个已登录的 Agent CLI，无需克隆仓库。</p>
+      </div>
+      <div class="choice-grid">
+        <article>
+          <span class="choice-mini">方式一 · 最省事</span>
+          <h3>复制一句话，让你的 Agent 帮你装好。</h3>
+          <p>打开你常用的 Claude Code、Codex 或 Antigravity CLI，把下面这段提示词直接发给它，即可自动检查 uv、安装并后台启动。</p>
+          <blockquote class="prompt-box" id="agent-prompt-text">请帮我按 https://github.com/zhaozhaozz/MissionCrew 的 README 在本机安装并后台启动 MissionCrew（如果本机没装 uv 就先帮我装好，再用 uv tool install 安装并通过 mc start --open 启动服务），确认运行正常后告诉我访问地址，并简要介绍下一步怎么检测本地 Agent 和配置协作。</blockquote>
+          <button class="button primary" type="button" id="copy-agent-prompt"><svg class="icon small"><use href="#copy"/></svg><span>复制安装提示词</span></button>
+        </article>
+
+        <article>
+          <span class="choice-mini">方式二 · 两行命令</span>
+          <h3>自己动手，30 秒后台常驻运行。</h3>
+          <p>装完即可在浏览器打开 <code>127.0.0.1:8321</code>，点「全局设置 → 重新检测」自动生成各 CLI 角色开始协作。</p>
+          <div class="code-stack">
+            <pre><code id="mc-install-code">uv tool install git+https://github.com/zhaozhaozz/MissionCrew
+mc start --open</code></pre>
+            <button type="button" id="copy-mc-install" aria-label="复制 MissionCrew 两行安装启动命令"><svg class="icon small"><use href="#copy"/></svg></button>
+          </div>
+          <ul class="ops-list">
+            <li><span>升级到最新版</span><code>uv tool upgrade missioncrew &amp;&amp; mc restart</code></li>
+            <li><span>日常服务管理</span><code>mc status / mc logs -f / mc restart / mc stop</code></li>
+            <li><span>局域网手机访问</span><code>mc start --host 0.0.0.0</code>（仅限可信局域网）</li>
+          </ul>
+        </article>
+      </div>
+      <div class="closing-line">
+        <a class="text-link" href="../"><svg class="icon"><use href="#arrow-left"/></svg>返回 Agent Tools 总览</a>
+        <div class="closing-links">
+          <a href="https://github.com/zhaozhaozz/MissionCrew/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">完整机制文档<svg class="icon small"><use href="#external"/></svg></a>
+          <a href="https://github.com/zhaozhaozz/MissionCrew/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">安全说明<svg class="icon small"><use href="#external"/></svg></a>
+          <a href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">GitHub 仓库<svg class="icon small"><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-width">
+    <a class="brand" href="../"><img src="../assets/favicon.svg" width="26" height="26" alt=""><span>agent<span class="brand-light">tools</span>.</span></a>
+    <p>MissionCrew · MIT License · 由 zhaozhaozz 构建</p>
+    <a href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">在 GitHub 查看 MissionCrew<svg class="icon small"><use href="#external"/></svg></a>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="查看实拍大图">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭大图"><svg class="icon small"><use href="#close"/></svg><span>关闭</span></button>
+    </div>
+    <div class="lightbox-stage"><img id="lightbox-img" src="" alt=""></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">页面内容与安装命令可直接浏览；启用 JavaScript 后可切换全部实战场景标签、放大截图与一键复制。</div></noscript>
+</body>
+</html>

@@ -46,33 +46,54 @@ function playbackButton(button, labels) {
 }
 
 const missionScenarios = {
-  login: {
-    channel: '# 登录问题修复', brief: '修复登录页报错，检查权限边界，补上回归测试。',
-    lead: '我来安排：开发定位问题，评审检查权限边界，测试补回归用例。大家在这个频道同步结果。',
-    devWorking: '正在复现登录失败，检查请求参数和会话状态。',
-    devDone: '已补齐会话过期时的处理，修复后的登录流程可以继续使用。',
-    review: '已检查异常和权限边界，过期会话不会沿用之前的登录状态。',
-    test: '登录成功、会话过期和错误密码的回归测试已通过。',
-    summary: '修复、评审和回归检查都已完成。改动与验证结论已整理，等你验收。',
+  parallel: {
+    channel: '# 订单接口变慢',
+    brief: '默认无主控：同时 @claude、@codex 排查 P99 变慢，再接力修复、检视与补回归测试。',
+    claudeRole: '默认',
+    mention: '@claude @codex',
+    composerIdle: '输入 @ 选择一个或多个角色并行执行',
+    composerDone: '继续 @ 任意角色接力，无需复制粘贴上下文',
+    triggerWho: 'human',
+    triggerText: '@claude @codex 订单列表接口 /api/orders 的 P99 从 200ms 涨到 2s，各自看看可能是什么原因。',
+    step1: [
+      { who: 'claude', text: '看了 api/orders.py 近期提交：list_orders 对 order.items 懒加载，一页 50 条触发 51 次 SQL（N+1 查询）。' },
+      { who: 'codex', text: '同意 N+1 的判断，另外 orders.created_at 缺少索引，按时间倒序分页走了 120 万行全表扫描。' },
+    ],
+    step2: [
+      { who: 'claude', text: '已在独立 worktree fix/orders-perf 改用 selectinload 预加载并补上索引迁移，P99 降到 140ms。', status: 'Worktree 修复完成' },
+      { who: 'codex', text: '检视通过：大表迁移已改为 CREATE INDEX CONCURRENTLY 避免锁表，本地 local-ci 全部通过。', status: '交叉检视通过' },
+      { who: 'kimi', text: '补齐空列表、恰好一页、跨页游标与并发下单 4 组边界用例，全部通过。', status: '回归测试通过' },
+    ],
+    step3: { who: 'claude', text: '排查根因与索引建议已沉淀至项目文档 reports/orders-p99.md（存在 ~/.missioncrew/，业务代码仓零侵入）。', status: '文档已沉淀' },
   },
-  release: {
-    channel: '# 新版本发布', brief: '整理本次发布的变更，检查兼容性，验证后生成发布说明。',
-    lead: '开发整理变更，评审确认兼容性，测试验证关键流程。我来收拢发布说明和检查结果。',
-    devWorking: '正在对比版本改动，整理新增能力与升级步骤。',
-    devDone: '已整理本次变更和升级步骤，旧配置仍可沿用。',
-    review: '已检查兼容性与文档，升级注意事项已补充到说明中。',
-    test: '关键工作流程回归通过，发布前的检查结果已记录。',
-    summary: '变更说明、升级步骤和验证结果都已准备好，可以审阅这次发布。',
+  github: {
+    channel: '# issue-231-退款库存回滚',
+    brief: '有主控 + GitHub 轮询：无需公网 IP，捕捉新 Issue 自动唤醒 @claude 按准则闭环交付。',
+    claudeRole: '主控',
+    mention: '@claude',
+    composerIdle: '有主控模式下，不 @ 也默认交给主控按准则编排',
+    composerDone: '随时插一句补充要求，或查看 PR 与更新后的本地 Skill',
+    triggerWho: 'bot',
+    triggerText: '@claude 收到 GitHub 新 Issue #231「退款成功后商品库存没有回滚」，请按 dev-workflow 复现修复并提 PR。',
+    step1: [
+      { who: 'claude', text: '已收到事件通知。按 dev-workflow 准则派发 @codex 在独立 worktree 复现 #231、修复并跑通本地 local-ci。' },
+      { who: 'codex', text: '正在 worktree 复现退款路径，检查 refunds/service.py 的状态回调与库存扣减逻辑。' },
+    ],
+    step2: [
+      { who: 'codex', text: 'on_refund_succeeded() 漏调 inventory.release()；已补齐含部分退款逻辑、跑通 local-ci 并创建 PR #233。', status: 'PR #233 已创建' },
+      { who: 'kimi', text: '已复核 PR #233：全额退款、多次部分退款与并发退款 3 组边界回归全部通过。', status: '回归验证通过' },
+    ],
+    step3: { who: 'claude', text: '已在原 Issue 回复 PR #233，复盘写入项目文档，并顺手把「退款路径检查库存回滚」写入本地 code-review Skill。', status: '文档与 Skill 已更新' },
   },
 };
 
-let missionScenario = 'login';
+let missionScenario = 'parallel';
 const people = {
   human: { label: '你', tool: '', initial: '你', type: '' },
-  lead: { label: '主控', tool: 'Claude', initial: 'A', type: 'lead' },
-  dev: { label: '开发', tool: 'Codex', initial: 'C', type: 'dev' },
-  review: { label: '评审', tool: 'Claude', initial: 'A', type: 'review' },
-  test: { label: '测试', tool: 'Kimi', initial: 'K', type: 'test' },
+  bot: { label: 'GitHub 轮询', tool: 'automation', initial: 'G', type: 'bot' },
+  claude: { label: '@claude', tool: 'Claude Code', initial: 'C', type: 'lead' },
+  codex: { label: '@codex', tool: 'Codex', initial: 'X', type: 'dev' },
+  kimi: { label: '@kimi', tool: 'Kimi CLI', initial: 'K', type: 'test' },
 };
 function message(who, body, status = '') {
   const person = people[who];
@@ -83,18 +104,15 @@ function renderMission(step) {
   $('#mission-channel').textContent = scene.channel;
   $('.mock-channel.selected').textContent = scene.channel;
   $('#mission-brief').textContent = scene.brief;
-  $('#mission-status').textContent = ['等待开始', '团队协作中', '交叉检查中', '等待你验收'][step];
-  const messages = [message('human', `@主控 ${scene.brief}`)];
-  if (step >= 1) messages.push(message('lead', scene.lead));
-  if (step === 1) messages.push(message('dev', scene.devWorking));
-  if (step >= 2) {
-    messages.push(message('dev', scene.devDone, '修复已完成'));
-    messages.push(message('review', scene.review, '评审通过'));
-    messages.push(message('test', scene.test, '验证通过'));
-  }
-  if (step === 3) messages.push(message('lead', scene.summary, '交付材料已整理'));
+  $('#role-claude-tag').textContent = scene.claudeRole;
+  $('#mission-mention').textContent = scene.mention;
+  $('#mission-status').textContent = ['等待开始', '多角色协作中', '修复与验证中', '已沉淀待验收'][step];
+  const messages = [message(scene.triggerWho, scene.triggerText)];
+  if (step >= 1) scene.step1.forEach((item) => messages.push(message(item.who, item.text, item.status)));
+  if (step >= 2) scene.step2.forEach((item) => messages.push(message(item.who, item.text, item.status)));
+  if (step === 3) messages.push(message(scene.step3.who, scene.step3.text, scene.step3.status));
   $('#mission-messages').innerHTML = messages.join('');
-  $('#mission-composer').textContent = step === 3 ? '继续补充要求，或开始下一件事' : '让大家一起处理这个问题';
+  $('#mission-composer').textContent = step === 3 ? scene.composerDone : scene.composerIdle;
   document.querySelectorAll('#mission-steps button').forEach((button) => {
     if (Number(button.dataset.step) === step) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
@@ -143,7 +161,7 @@ function renderWitden(step) {
   $('#witden-request').textContent = scene.request;
   $('#witden-file').textContent = scene.file;
   $('#witden-file-status').textContent = ['等待任务', '正在处理', '成果已生成'][step];
-  $('#witden-log').textContent = [ '$ 等待接收团队消息', scene.working, scene.finished ][step];
+  $('#witden-log').textContent = ['$ 等待接收团队消息', scene.working, scene.finished][step];
   const result = $('#witden-result');
   result.classList.toggle('complete', step === 2);
   result.innerHTML = icon('check') + `<span>${escape(step === 2 ? scene.reply : '工作完成后，结果会回到发起消息的地方。')}</span>`;
@@ -162,6 +180,30 @@ const witden = timeline(3, renderWitden, playbackButton($('#witden-run'), {
 $('#witden-run').addEventListener('click', () => witden.toggle());
 document.querySelectorAll('.source-option').forEach((button) => button.addEventListener('click', () => { witdenSource = button.dataset.source; witden.reset(); }));
 witden.reset();
+
+// Tab switcher between MissionCrew and witden keeps the homepage compact while both demos stay interactive.
+function activateDemo(name) {
+  if (name !== 'missioncrew' && name !== 'witden') return;
+  if (name === 'missioncrew') witden.pause(); else mission.pause();
+  document.querySelectorAll('[data-demo-tab]').forEach((tab) => {
+    const active = tab.dataset.demoTab === name;
+    tab.setAttribute('aria-selected', String(active));
+  });
+  $('#missioncrew').hidden = name !== 'missioncrew';
+  $('#witden').hidden = name !== 'witden';
+}
+document.querySelectorAll('[data-demo-tab]').forEach((tab) => {
+  tab.addEventListener('click', () => activateDemo(tab.dataset.demoTab));
+});
+document.querySelectorAll('[data-open-demo]').forEach((link) => {
+  link.addEventListener('click', () => activateDemo(link.dataset.openDemo));
+});
+function syncDemoFromHash() {
+  if (location.hash === '#witden') activateDemo('witden');
+  else if (location.hash === '#missioncrew') activateDemo('missioncrew');
+}
+window.addEventListener('hashchange', syncDemoFromHash);
+syncDemoFromHash();
 
 let motionPaused = reducedMotion.matches;
 function setHeroMotion() {
@@ -186,10 +228,11 @@ function notify(text) {
   $('#toast').classList.add('visible');
   toastTimer = window.setTimeout(() => $('#toast').classList.remove('visible'), 3000);
 }
+const INSTALL_CMD = 'uv tool install git+https://github.com/zhaozhaozz/MissionCrew && mc start --open';
 $('#copy-install').addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText('uv sync && uv run mc serve');
-    notify('启动命令已复制，请在 MissionCrew 仓库目录运行。');
+    await navigator.clipboard.writeText(INSTALL_CMD);
+    notify('安装与启动命令已复制，在终端运行即可（需先安装 uv）。');
   } catch {
     notify('复制未成功，请手动选中上方命令复制。');
   }

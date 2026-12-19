@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f5ef">
-  <meta name="description" content="用 MissionCrew 组织本机的多 Agent 团队，用 witden 让 AI 员工在虚拟电脑里工作。通过交互演示，一次看懂六个协作与执行工具。">
+  <meta name="description" content="用 MissionCrew 复用本机 Agent CLI 组成协作研发团队，用 witden 让 AI 员工在虚拟电脑里加入团队渠道。一次看懂六个实用工具。">
   <meta property="og:title" content="Agent Tools · 让 AI，把工作接起来。">
-  <meta property="og:description" content="从本机的编码团队，到有自己电脑的 AI 员工。认识 MissionCrew、witden，以及围绕它们的实用工具。">
+  <meta property="og:description" content="MissionCrew 复用本机 CLI 组建多 Agent 研发团队；witden 给 AI 一台虚拟电脑进入团队渠道。附带终端、容器与策略工具。">
   <meta property="og:type" content="website">
   <meta name="color-scheme" content="light">
   <title>Agent Tools · 让 AI，把工作接起来。</title>
@@ -30,8 +30,13 @@
   </defs></svg>
 
   <header class="header">
-    <a class="brand" href="#" aria-label="Agent Tools 首页"><img src="./assets/favicon.svg" width="32" height="32" alt=""><span>agent<span class="brand-light">tools</span><span class="brand-dot">.</span></span></a>
-    <nav class="nav" aria-label="主导航"><a href="#products">认识产品</a><a href="#playground">动手体验</a><a href="#choose">如何选择</a></nav>
+    <a class="brand" href="./" aria-label="Agent Tools 首页"><img src="./assets/favicon.svg" width="30" height="30" alt=""><span>agent<span class="brand-light">tools</span><span class="brand-dot">.</span></span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#products">核心产品</a>
+      <a href="./missioncrew/">MissionCrew</a>
+      <a href="#playground">动手体验</a>
+      <a href="#toolkit">配套工具</a>
+    </nav>
     <a class="nav-github" href="https://github.com/zhaozhaozz/agent-tools" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#github"/></svg><span>GitHub</span><svg class="icon small"><use href="#external"/></svg></a>
   </header>
 
@@ -39,66 +44,266 @@
     <section class="hero section-width">
       <div class="hero-copy">
         <h1>让 AI，<br>把工作<span class="hero-accent">接起来<span class="accent-line"></span></span>。</h1>
-        <p class="hero-intro"><strong>MissionCrew</strong>，把本机编码工具组织成团队。<br><strong>witden</strong>，让 AI 员工在虚拟电脑里工作。<br>从你的一句话，到团队一起完成的交付。</p>
-        <div class="hero-actions"><a class="button primary" href="#playground">看它们怎么工作<svg class="icon"><use href="#arrow"/></svg></a><a class="text-link" href="#products">找到适合我的工具<svg class="icon"><use href="#external"/></svg></a></div>
-        <div class="hero-proof"><span class="proof-avatars" aria-hidden="true"><span>C</span><span>M</span><span>W</span></span><span>自己部署，自己选择模型，自己掌握工作。</span></div>
-      </div>
-      <div class="hero-stage" aria-label="从任务到交付的协作流程示意">
-        <div class="orbit-note"><span class="live-dot"></span>各司其职，一起向前</div>
-        <div class="brief-slip"><svg class="icon"><use href="#terminal"/></svg><div><span>你提出一个目标</span><strong>把登录问题修好，补上回归测试。</strong></div><span class="slip-enter" aria-hidden="true">↵</span></div>
-        <div class="crew-network">
-          <svg class="network-lines" viewBox="0 0 500 250" preserveAspectRatio="none" aria-hidden="true"><path d="M250 0V40H75V90M250 40V90M250 40H425V90M75 160V202H250V250M250 160V250M425 160V202H250"/><path class="travel-line" d="M250 0V40H75V90M250 40V90M250 40H425V90M75 160V202H250V250M250 160V250M425 160V202H250"/></svg>
-          <div class="crew-person person-dev"><span class="person-avatar">C<span></span></span><strong>开发</strong><span>实现修复</span></div>
-          <div class="crew-person person-review"><span class="person-avatar">A<span></span></span><strong>评审</strong><span>检查边界</span></div>
-          <div class="crew-person person-test"><span class="person-avatar">K<span></span></span><strong>测试</strong><span>验证结果</span></div>
+        <p class="hero-intro"><strong>MissionCrew</strong> 复用本机已登录的 13 款 Agent CLI，在同一频道里组成协作研发团队。<br><strong>witden</strong> 给 AI 员工独立 Docker 虚拟电脑，直接接入 Slack、飞书、Telegram 与 GitHub。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="./missioncrew/">了解 MissionCrew<svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="#playground">在线体验协作演示<svg class="icon"><use href="#arrow"/></svg></a>
         </div>
-        <div class="delivery-slip"><span class="delivery-check"><svg class="icon"><use href="#check"/></svg></span><div><strong>一个目标，完整交付。</strong><span>改动、检查与结果，留在同一条工作线上。</span></div><span class="delivery-spark" aria-hidden="true">✳</span></div>
+        <div class="hero-proof"><span class="proof-avatars" aria-hidden="true"><span>C</span><span>X</span><span>K</span></span><span>复用现有订阅、自托管运行、不污染业务代码仓。</span></div>
+      </div>
+      <div class="hero-stage" aria-label="从任务到交付的多 Agent 协作示意">
+        <div class="orbit-note"><span class="live-dot"></span>同频道共享上下文，零复制粘贴</div>
+        <div class="brief-slip"><svg class="icon"><use href="#terminal"/></svg><div><span>你在频道里 @ 多个本机 Agent</span><strong>@claude @codex 排查慢接口，修完让 @kimi 补回归测试。</strong></div><span class="slip-enter" aria-hidden="true">↵</span></div>
+        <div class="crew-network">
+          <svg class="network-lines" viewBox="0 0 500 220" preserveAspectRatio="none" aria-hidden="true"><path d="M250 0V36H75V82M250 36V82M250 36H425V82M75 148V182H250V220M250 148V220M425 148V182H250"/><path class="travel-line" d="M250 0V36H75V82M250 36V82M250 36H425V82M75 148V182H250V220M250 148V220M425 148V182H250"/></svg>
+          <div class="crew-person person-dev"><span class="person-avatar">C<span></span></span><strong>Claude</strong><span>定位与修复</span></div>
+          <div class="crew-person person-review"><span class="person-avatar">X<span></span></span><strong>Codex</strong><span>交叉检视</span></div>
+          <div class="crew-person person-test"><span class="person-avatar">K<span></span></span><strong>Kimi</strong><span>回归测试</span></div>
+        </div>
+        <div class="delivery-slip"><span class="delivery-check"><svg class="icon"><use href="#check"/></svg></span><div><strong>Worktree 修复 + 结论沉淀文档</strong><span>准则、Skill 与文档全存 ~/.missioncrew/，绝不污染代码仓。</span></div><span class="delivery-spark" aria-hidden="true">✳</span></div>
         <div class="stage-caption"><span>MissionCrew · 协作流程示意</span><button class="motion-button" id="motion-toggle" aria-label="暂停流程动画" aria-pressed="false"><svg class="icon small"><use href="#pause"/></svg><span>暂停动画</span></button></div>
       </div>
     </section>
 
-    <div class="ecosystem-strip section-width"><span>为不同的工作方式而造</span><div><a href="#missioncrew">MissionCrew</a><a href="#witden">witden</a><a href="#shellgate">ShellGate</a><a href="#dockgate">DockGate</a><a href="#shell-policy">shell-policy</a><a href="#corespec">corespec</a></div></div>
+    <div class="ecosystem-strip section-width">
+      <span>工具一览</span>
+      <div>
+        <a href="./missioncrew/">MissionCrew</a>
+        <a href="#witden" data-open-demo="witden">witden</a>
+        <a href="#shellgate">ShellGate</a>
+        <a href="#dockgate">DockGate</a>
+        <a href="#shell-policy">shell-policy</a>
+        <a href="#corespec">corespec</a>
+      </div>
+    </div>
 
     <section id="products" class="products section-width">
-      <div class="section-heading"><h2>两种方式，<br>让 AI 真正参与工作。</h2><p>你已经有熟悉的编码工具，或想组建能在团队里工作的 AI 员工。<br>从最贴近你的一种开始。</p></div>
+      <div class="section-heading">
+        <h2>两个核心平台，<br>从最贴近你的方式开始。</h2>
+        <p>本地编排已有编码 CLI，或自托管接入团队聊天渠道的 AI 员工——按需选用，即装即用。</p>
+      </div>
       <div class="product-pair">
-        <article class="product-teaser mission-teaser"><div class="teaser-top"><span class="product-logotype">MissionCrew<span class="product-mark" aria-hidden="true">↗</span></span><span class="tiny-label">本机 · 多 Agent 协作</span></div><h3>把编码工具，<br>组织成一支团队。</h3><p>Claude Code、Codex 等本机 CLI 各自发挥所长。你在一个频道里提需求，让开发、评审和测试共享上下文、接力完成。</p><div class="teaser-flow"><span>你的需求</span><svg class="icon"><use href="#arrow"/></svg><span>多角色协作</span><svg class="icon"><use href="#arrow"/></svg><span>一起交付</span></div><a class="text-link" href="#missioncrew">看看团队如何协作<svg class="icon"><use href="#arrow"/></svg></a></article>
-        <article class="product-teaser witden-teaser"><div class="teaser-top"><span class="product-logotype witden-logo">witden<span class="witden-dot" aria-hidden="true"></span></span><span class="tiny-label">自托管 · AI 员工平台</span></div><h3>给 AI 一台电脑，<br>让它成为团队同事。</h3><p>配置有身份、记忆、技能的 AI 员工。它们在 Docker 虚拟电脑里执行工作，在 Slack、飞书和 GitHub 接收需求、回到原处回复。</p><div class="teaser-flow"><span>团队的消息</span><svg class="icon"><use href="#arrow"/></svg><span>AI 员工 + 电脑</span><svg class="icon"><use href="#arrow"/></svg><span>工作成果</span></div><a class="text-link" href="#witden">看看员工如何工作<svg class="icon"><use href="#arrow"/></svg></a></article>
+        <article class="product-teaser mission-teaser">
+          <div class="teaser-top">
+            <span class="product-logotype">MissionCrew<span class="product-mark" aria-hidden="true">↗</span></span>
+            <span class="tiny-label">本机 · 多 Agent 研发团队</span>
+          </div>
+          <h3>复用本机 CLI 与订阅，<br>@ 一下并肩开发。</h3>
+          <p>直接调度 Claude Code、Codex、Antigravity、Kimi 等 13 款本地 Agent（零额外 API 加价，也支持 via pi 接入自定义 API）。开箱无主控平等协作，也可设主控按准则自动流水线交付，接上 GitHub 轮询即可无人值守修 Issue。</p>
+          <ul class="teaser-points">
+            <li>准则、本地 Skill、文档库全存 <code>~/.missioncrew/</code>，绝不污染业务仓</li>
+            <li>内置 5 家限额窗口监控、Worktree 预览与手机局域网续控</li>
+          </ul>
+          <div class="install-snippet dark-snippet">
+            <code>uv tool install git+https://github.com/zhaozhaozz/MissionCrew &amp;&amp; mc start --open</code>
+            <button id="copy-install" aria-label="复制 MissionCrew 安装启动命令"><svg class="icon small"><use href="#copy"/></svg></button>
+          </div>
+          <div class="card-actions">
+            <a class="button lime-btn" href="./missioncrew/">查看 MissionCrew 介绍页<svg class="icon"><use href="#arrow"/></svg></a>
+            <a class="text-link on-dark" href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon small"><use href="#external"/></svg></a>
+          </div>
+        </article>
+
+        <article class="product-teaser witden-teaser">
+          <div class="teaser-top">
+            <span class="product-logotype witden-logo">witden<span class="witden-dot" aria-hidden="true"></span></span>
+            <span class="tiny-label">自托管 · AI 员工平台</span>
+          </div>
+          <h3>给 AI 一台虚拟电脑，<br>让它成为团队同事。</h3>
+          <p>配置有身份、记忆、技能的 AI 员工，在独立 Docker 虚拟电脑里执行命令、读写文件、操作桌面与浏览器。直接作为机器人进入 Slack、飞书、Telegram 与 GitHub，在原话题收发成果。</p>
+          <ul class="teaser-points">
+            <li>支持多员工跨话题协作、项目文档库与 Webhook / 定时触发</li>
+            <li>内置审批与网页实时接管桌面，密钥与凭据绝不进入虚拟电脑</li>
+          </ul>
+          <div class="deployment-pill"><span class="live-dot"></span>Docker Compose 自托管 · 接入团队渠道与自选模型</div>
+          <div class="card-actions">
+            <a class="button primary" href="https://github.com/zhaozhaozz/witden#快速开始" target="_blank" rel="noopener noreferrer">开始部署 witden<svg class="icon"><use href="#external"/></svg></a>
+            <a class="text-link" href="#witden" data-open-demo="witden">看交互演示<svg class="icon"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
       </div>
     </section>
 
     <section id="playground" class="playground">
       <div class="section-width">
-        <div class="section-heading playground-heading"><h2>别只看介绍。<br>把一件事交给它们。</h2><p>点一下，走一遍从需求到结果的过程。<br>以下为使用示例数据的交互演示，无需登录。</p></div>
-
-        <article id="missioncrew" class="demo-section mission-section">
-          <div class="demo-heading"><div><span class="product-logotype">MissionCrew</span><h3>少一点复制粘贴，<br>多一点并肩作战。</h3></div><div class="demo-heading-side"><p>在同一频道发起任务，主控协调不同角色。<br>准则、文档与结论一起留下，不用反复转述。</p><a class="text-link" href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">查看 MissionCrew<svg class="icon"><use href="#external"/></svg></a></div></div>
-          <div class="demo-layout">
-            <div class="demo-guide"><label class="scenario-label" for="mission-scenario">试一件真实的工作</label><select id="mission-scenario"><option value="login">修复登录问题</option><option value="release">准备新版本发布</option></select><p id="mission-brief" class="scenario-brief">修复登录页报错，检查权限边界，补上回归测试。</p><button id="mission-run" class="button primary run-button"><svg class="icon"><use href="#play"/></svg><span>开始协作演示</span></button><div class="demo-steps" id="mission-steps" aria-label="MissionCrew 演示步骤"><button data-step="0" aria-current="step"><span>1</span><div><strong>提出目标</strong><small>需求进入同一个频道</small></div></button><button data-step="1"><span>2</span><div><strong>分工执行</strong><small>各角色使用擅长的工具</small></div></button><button data-step="2"><span>3</span><div><strong>交叉检查</strong><small>代码评审与回归测试</small></div></button><button data-step="3"><span>4</span><div><strong>收拢交付</strong><small>结果回到原来的对话</small></div></button></div></div>
-            <div class="mission-window product-window"><div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>MissionCrew <span class="window-path">/ 工作空间</span></span><span class="demo-label">交互预览</span></div><div class="mission-app"><aside class="mock-sidebar" aria-label="演示频道"><span class="mock-project">web-app <span>⌄</span></span><small>频道</small><span class="mock-channel selected"># 登录问题修复</span><span class="mock-channel"># 发布计划</span><small>项目资源</small><span class="mock-channel">任务看板</span><span class="mock-channel">文档与准则</span><div class="team-list"><small>一起工作</small><span><i class="team-dot green"></i>主控 <em>Claude</em></span><span><i class="team-dot peach"></i>开发 <em>Codex</em></span><span><i class="team-dot violet"></i>评审 <em>Claude</em></span><span><i class="team-dot blue"></i>测试 <em>Kimi</em></span></div></aside><div class="mock-chat"><div class="chat-head"><strong id="mission-channel"># 登录问题修复</strong><span id="mission-status" class="status-pill">等待开始</span></div><div id="mission-messages" class="chat-messages" aria-live="polite" aria-atomic="true"></div><div class="mock-composer"><span>@主控</span><span id="mission-composer">让大家一起处理这个问题</span><svg class="icon"><use href="#arrow"/></svg></div></div></div></div>
+        <div class="playground-bar">
+          <div>
+            <h2>别只看介绍，点一下看流程。</h2>
+            <p class="playground-note">以下为使用示例数据的交互演示，纯前端运行，无需登录。</p>
           </div>
-          <div class="feature-line"><span><svg class="icon"><use href="#check"/></svg>用已有 CLI，不必换工具</span><span><svg class="icon"><use href="#check"/></svg>角色共享频道上下文</span><span><svg class="icon"><use href="#check"/></svg>准则与文档持续积累</span></div>
+          <div class="demo-tabs" role="tablist" aria-label="切换产品交互演示">
+            <button role="tab" id="tab-missioncrew" aria-selected="true" aria-controls="missioncrew" data-demo-tab="missioncrew">MissionCrew</button>
+            <button role="tab" id="tab-witden" aria-selected="false" aria-controls="witden" data-demo-tab="witden">witden</button>
+          </div>
+        </div>
+
+        <article id="missioncrew" class="demo-panel" role="tabpanel" aria-labelledby="tab-missioncrew">
+          <div class="demo-heading">
+            <div>
+              <span class="product-logotype">MissionCrew</span>
+              <h3>同频道 @ 多模型协作，或接上 GitHub 自动闭环。</h3>
+            </div>
+            <div class="demo-heading-links">
+              <a class="text-link" href="./missioncrew/">完整功能与实拍截图<svg class="icon"><use href="#arrow"/></svg></a>
+              <a class="text-link muted-link" href="https://github.com/zhaozhaozz/MissionCrew" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon small"><use href="#external"/></svg></a>
+            </div>
+          </div>
+          <div class="demo-layout">
+            <div class="demo-guide">
+              <label class="scenario-label" for="mission-scenario">切换协作模式</label>
+              <select id="mission-scenario">
+                <option value="parallel">无主控 · 多模型并行排查</option>
+                <option value="github">有主控 · GitHub 事件自动修 Issue</option>
+              </select>
+              <p id="mission-brief" class="scenario-brief">同时 @claude、@codex 排查慢接口，再接力修复、检视与补回归测试。</p>
+              <button id="mission-run" class="button primary run-button"><svg class="icon"><use href="#play"/></svg><span>开始协作演示</span></button>
+              <div class="demo-steps" id="mission-steps" aria-label="MissionCrew 演示步骤">
+                <button data-step="0" aria-current="step"><span>1</span><div><strong>进入频道</strong><small>提出目标或收到 GitHub 事件</small></div></button>
+                <button data-step="1"><span>2</span><div><strong>并行 / 派发</strong><small>多 CLI 共享同一上下文</small></div></button>
+                <button data-step="2"><span>3</span><div><strong>修复与验证</strong><small>独立 Worktree + 本地 Skill</small></div></button>
+                <button data-step="3"><span>4</span><div><strong>沉淀闭环</strong><small>文档与本地 Skill 自动更新</small></div></button>
+              </div>
+            </div>
+            <div class="mission-window product-window">
+              <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>MissionCrew <span class="window-path">/ webshop · ~/.missioncrew/</span></span><span class="demo-label">交互预览</span></div>
+              <div class="mission-app">
+                <aside class="mock-sidebar" aria-label="演示频道">
+                  <span class="mock-project">webshop <span>⌄</span></span>
+                  <small>频道</small>
+                  <span class="mock-channel selected"># 订单接口变慢</span>
+                  <span class="mock-channel"># issue-231-退款</span>
+                  <small>不污染代码仓</small>
+                  <span class="mock-channel">准则 dev-workflow</span>
+                  <span class="mock-channel">本地 Skill local-ci</span>
+                  <span class="mock-channel">项目文档库</span>
+                  <div class="team-list">
+                    <small>本机 CLI 角色</small>
+                    <span><i class="team-dot green"></i>@claude <em id="role-claude-tag">默认</em></span>
+                    <span><i class="team-dot peach"></i>@codex <em>默认</em></span>
+                    <span><i class="team-dot blue"></i>@kimi <em>默认</em></span>
+                  </div>
+                </aside>
+                <div class="mock-chat">
+                  <div class="chat-head"><strong id="mission-channel"># 订单接口变慢</strong><span id="mission-status" class="status-pill">等待开始</span></div>
+                  <div id="mission-messages" class="chat-messages" aria-live="polite" aria-atomic="true"></div>
+                  <div class="mock-composer"><span id="mission-mention">@claude @codex</span><span id="mission-composer">输入 @ 选择一个或多个角色并行执行</span><svg class="icon"><use href="#arrow"/></svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="feature-line">
+            <span><svg class="icon"><use href="#check"/></svg>13 款本地 CLI + 自定义 API</span>
+            <span><svg class="icon"><use href="#check"/></svg>无主控 / 有主控随时切换</span>
+            <span><svg class="icon"><use href="#check"/></svg>零文件写入业务代码仓</span>
+          </div>
         </article>
 
-        <article id="witden" class="demo-section witden-section">
-          <div class="demo-heading"><div><span class="product-logotype witden-logo">witden<span class="witden-dot" aria-hidden="true"></span></span><h3>消息在哪里，<br>工作就从哪里开始。</h3></div><div class="demo-heading-side"><p>让 AI 员工进入团队正在使用的渠道。<br>从理解消息，到操作虚拟电脑，再把成果带回来。</p><a class="text-link" href="https://github.com/zhaozhaozz/witden" target="_blank" rel="noopener noreferrer">查看 witden<svg class="icon"><use href="#external"/></svg></a></div></div>
-          <div class="witden-window product-window"><div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>witden <span class="window-path">/ AI 员工工作台</span></span><span class="demo-label">交互预览</span></div><div class="witden-app"><div class="inbox-panel"><h4>从哪里收到工作？</h4><div class="source-options" role="group" aria-label="工作消息来源"><button class="source-option selected" data-source="feishu" aria-pressed="true"><span class="source-logo feishu">飞</span><span>飞书<small>项目群聊</small></span><svg class="icon"><use href="#arrow"/></svg></button><button class="source-option" data-source="slack" aria-pressed="false"><span class="source-logo slack">S</span><span>Slack<small>团队频道</small></span><svg class="icon"><use href="#arrow"/></svg></button><button class="source-option" data-source="github" aria-pressed="false"><span class="source-logo github-source"><svg class="icon"><use href="#github"/></svg></span><span>GitHub<small>Issue 与 PR</small></span><svg class="icon"><use href="#arrow"/></svg></button></div><div class="employee"><span class="employee-avatar">L<span class="live-dot"></span></span><div><strong>Lin · 项目助手</strong><small>有自己的职责、记忆和技能</small></div></div></div><div class="employee-work"><div class="incoming-message"><div><span class="sender-avatar">你</span><strong id="witden-origin">飞书 · 项目群</strong></div><p id="witden-request">@Lin 整理本周项目进展，生成一份周报发到群里。</p></div><div class="computer"><div class="computer-top"><span><span class="live-dot"></span>Lin 的虚拟电脑</span><span>Docker 隔离环境</span></div><div class="computer-body"><div class="computer-file"><span class="file-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong id="witden-file">weekly-report.md</strong><span id="witden-file-status">等待任务</span></div><div class="computer-log" id="witden-log" aria-live="polite" aria-atomic="true"><span class="log-prompt">$</span> 等待接收团队消息<span class="caret" aria-hidden="true"></span></div></div></div><div id="witden-result" class="employee-reply"><svg class="icon"><use href="#check"/></svg><span>工作完成后，结果会回到发起消息的地方。</span></div></div></div><div class="witden-controls"><div id="witden-progress" class="witden-progress" aria-label="witden 工作进度"><span class="active">收到消息</span><i></i><span>操作电脑</span><i></i><span>返回成果</span></div><button id="witden-run" class="button primary"><svg class="icon"><use href="#play"/></svg><span>让 Lin 开始工作</span></button></div></div>
-          <div class="feature-line"><span><svg class="icon"><use href="#check"/></svg>每位员工有自己的电脑</span><span><svg class="icon"><use href="#check"/></svg>记忆与技能随工作积累</span><span><svg class="icon"><use href="#check"/></svg>支持审批与人工接管</span></div>
+        <article id="witden" class="demo-panel" role="tabpanel" aria-labelledby="tab-witden" hidden>
+          <div class="demo-heading">
+            <div>
+              <span class="product-logotype witden-logo">witden<span class="witden-dot" aria-hidden="true"></span></span>
+              <h3>消息在哪里，AI 员工的工作就从哪里开始。</h3>
+            </div>
+            <div class="demo-heading-links">
+              <a class="text-link" href="https://github.com/zhaozhaozz/witden" target="_blank" rel="noopener noreferrer">查看 witden 仓库<svg class="icon small"><use href="#external"/></svg></a>
+            </div>
+          </div>
+          <div class="witden-window product-window">
+            <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>witden <span class="window-path">/ AI 员工工作台</span></span><span class="demo-label">交互预览</span></div>
+            <div class="witden-app">
+              <div class="inbox-panel">
+                <h4>从哪里收到工作？</h4>
+                <div class="source-options" role="group" aria-label="工作消息来源">
+                  <button class="source-option selected" data-source="feishu" aria-pressed="true"><span class="source-logo feishu">飞</span><span>飞书<small>项目群聊</small></span><svg class="icon"><use href="#arrow"/></svg></button>
+                  <button class="source-option" data-source="slack" aria-pressed="false"><span class="source-logo slack">S</span><span>Slack<small>团队频道</small></span><svg class="icon"><use href="#arrow"/></svg></button>
+                  <button class="source-option" data-source="github" aria-pressed="false"><span class="source-logo github-source"><svg class="icon"><use href="#github"/></svg></span><span>GitHub<small>Issue 与 PR</small></span><svg class="icon"><use href="#arrow"/></svg></button>
+                </div>
+                <div class="employee"><span class="employee-avatar">L<span class="live-dot"></span></span><div><strong>Lin · 项目助手</strong><small>有自己的职责、记忆和技能</small></div></div>
+              </div>
+              <div class="employee-work">
+                <div class="incoming-message"><div><span class="sender-avatar">你</span><strong id="witden-origin">飞书 · 项目群</strong></div><p id="witden-request">@Lin 整理本周项目进展，生成一份周报发到群里。</p></div>
+                <div class="computer">
+                  <div class="computer-top"><span><span class="live-dot"></span>Lin 的虚拟电脑</span><span>Docker 隔离环境</span></div>
+                  <div class="computer-body">
+                    <div class="computer-file"><span class="file-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong id="witden-file">weekly-report.md</strong><span id="witden-file-status">等待任务</span></div>
+                    <div class="computer-log" id="witden-log" aria-live="polite" aria-atomic="true"><span class="log-prompt">$</span> 等待接收团队消息<span class="caret" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+                <div id="witden-result" class="employee-reply"><svg class="icon"><use href="#check"/></svg><span>工作完成后，结果会回到发起消息的地方。</span></div>
+              </div>
+            </div>
+            <div class="witden-controls">
+              <div id="witden-progress" class="witden-progress" aria-label="witden 工作进度"><span class="active">收到消息</span><i></i><span>操作电脑</span><i></i><span>返回成果</span></div>
+              <button id="witden-run" class="button primary"><svg class="icon"><use href="#play"/></svg><span>让 Lin 开始工作</span></button>
+            </div>
+          </div>
+          <div class="feature-line">
+            <span><svg class="icon"><use href="#check"/></svg>每位员工独立虚拟电脑</span>
+            <span><svg class="icon"><use href="#check"/></svg>记忆与技能随工作积累</span>
+            <span><svg class="icon"><use href="#check"/></svg>支持审批与网页接管</span>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="toolkit section-width" id="toolkit"><div class="section-heading"><h2>把执行的每一步，<br>也照顾好。</h2><p>围绕团队与员工，补齐终端、容器、命令审核和需求记录。<br>按需组合，也可以单独使用。</p></div><div class="tool-list">
-      <article class="tool-row" id="shellgate"><div class="tool-title"><span class="tool-symbol shell-symbol"><svg class="icon"><use href="#terminal"/></svg></span><h3>ShellGate</h3><span class="repo-visibility">私有仓库</span></div><div><h4>人与 AI，共用同一个 Shell。</h4><p>本地或 SSH 终端里一起工作。危险命令先询问，需要时接管键盘，结束后回看历史输入输出。</p><div class="tool-tags"><span>命令审批</span><span>人工接管</span><span>持久记录</span></div></div><a class="repo-link" href="https://github.com/zhaozhaozz/ShellGate" target="_blank" rel="noopener noreferrer" aria-label="查看 ShellGate 私有仓库，需要访问权限"><svg class="icon"><use href="#external"/></svg></a></article>
-      <article class="tool-row" id="dockgate"><div class="tool-title"><span class="tool-symbol docker-symbol"><svg viewBox="0 0 24 24" class="icon"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Zm2-5h4v5m2-9h4v9m2-5h4v5M1 14h3"/></svg></span><h3>DockGate</h3><span class="repo-visibility">私有仓库</span></div><div><h4>把 Docker 权限，给到刚刚好。</h4><p>管理容器、Compose 和镜像。按资源与动作授权，让 AI 只操作获准的部分，每次操作都有审计。</p><div class="tool-tags"><span>细粒度授权</span><span>安全脱敏</span><span>MCP 接入</span></div></div><a class="repo-link" href="https://github.com/zhaozhaozz/DockGate" target="_blank" rel="noopener noreferrer" aria-label="查看 DockGate 私有仓库，需要访问权限"><svg class="icon"><use href="#external"/></svg></a></article>
-      <article class="tool-row" id="shell-policy"><div class="tool-title"><span class="tool-symbol policy-symbol"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 8 10 8 10s8-5 8-10V5Z"/><path d="m8 11 3 3 5-6"/></svg></span><h3>shell-policy</h3></div><div><h4>先看懂命令，再决定放不放行。</h4><p>解析 shell 命令实际涉及的文件、网络与容器操作。按 YAML 规则输出允许、询问或拒绝，已集成到 ShellGate。</p><div class="tool-tags"><span>静态解析</span><span>规则引擎</span><span>CLI / Go 包</span></div></div><a class="repo-link" href="https://github.com/zhaozhaozz/shell-policy" target="_blank" rel="noopener noreferrer" aria-label="查看 shell-policy 仓库"><svg class="icon"><use href="#external"/></svg></a></article>
-      <article class="tool-row" id="corespec"><div class="tool-title"><span class="tool-symbol spec-symbol"><svg class="icon" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Zm10 0v5h4M8 12h8M8 16h6"/></svg></span><h3>corespec</h3></div><div><h4>保留需求的原话，也保留设计的来由。</h4><p>用 Skill 记录用户要求与设计决策，持续维护实际系统的模块 Spec，让后续迭代有据可循。</p><div class="tool-tags"><span>需求原文</span><span>设计决策</span><span>系统 Spec</span></div></div><a class="repo-link" href="https://github.com/zhaozhaozz/corespec" target="_blank" rel="noopener noreferrer" aria-label="查看 corespec 仓库"><svg class="icon"><use href="#external"/></svg></a></article>
-    </div></section>
+    <section class="toolkit section-width" id="toolkit">
+      <div class="section-heading">
+        <h2>把执行的每一步，<br>也照顾好。</h2>
+        <p>围绕终端、容器、命令审核与需求记录的四件开源配套工具，可组合也可单独使用。</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card" id="shellgate">
+          <div class="tool-card-top">
+            <div class="tool-title"><span class="tool-symbol shell-symbol"><svg class="icon"><use href="#terminal"/></svg></span><h3>ShellGate</h3></div>
+            <a class="repo-link" href="https://github.com/zhaozhaozz/ShellGate" target="_blank" rel="noopener noreferrer" aria-label="查看 ShellGate 仓库"><svg class="icon"><use href="#external"/></svg></a>
+          </div>
+          <h4>人与 AI，共用同一个 Shell。</h4>
+          <p>经 SSH 或 MCP 共享本地/远程终端。危险命令先审批，人类随时接管键盘并进入敏感模式，会话历史持久可回放。</p>
+          <div class="tool-tags"><span>命令审批</span><span>人工接管</span><span>持久回放</span></div>
+        </article>
 
-    <section class="choose section-width" id="choose"><div class="section-heading"><h2>你的下一步，<br>从这里开始。</h2><p>不用一次装齐所有工具。<br>先解决眼前最需要的那件事。</p></div><div class="choice-grid"><article><span class="choice-mini">我已经在用 Claude Code / Codex</span><h3>把本机协作组织起来。</h3><p>选择 MissionCrew。在自己的机器上启动，把熟悉的 CLI 配成角色，用频道和准则串起工作。</p><a class="button primary" href="https://github.com/zhaozhaozz/MissionCrew#快速上手" target="_blank" rel="noopener noreferrer">开始使用 MissionCrew<svg class="icon"><use href="#external"/></svg></a><div class="install-snippet"><code>uv sync &amp;&amp; uv run mc serve</code><button id="copy-install" aria-label="复制 MissionCrew 仓库内启动命令"><svg class="icon small"><use href="#copy"/></svg></button></div><small>先克隆仓库，在仓库目录运行；需已安装并登录 Agent CLI。</small></article><article><span class="choice-mini">我想让 AI 在团队的工作渠道里服务</span><h3>给团队一位 AI 同事。</h3><p>选择 witden。用 Docker Compose 自托管，配置模型、员工与虚拟电脑，再接入团队的消息渠道。</p><a class="button outline" href="https://github.com/zhaozhaozz/witden#快速开始" target="_blank" rel="noopener noreferrer">开始部署 witden<svg class="icon"><use href="#external"/></svg></a><div class="deployment-note"><span class="live-dot"></span>Docker Compose + 你选择的模型服务</div><small>按部署指南配置密钥与访问权限，在自己的环境中运行。</small></article></div><div class="closing-line"><span>工具各自独立，好的工作方式可以相连。</span><a class="text-link" href="#">回到顶部<svg class="icon back-top"><use href="#arrow"/></svg></a></div></section>
+        <article class="tool-card" id="dockgate">
+          <div class="tool-card-top">
+            <div class="tool-title"><span class="tool-symbol docker-symbol"><svg viewBox="0 0 24 24" class="icon"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Zm2-5h4v5m2-9h4v9m2-5h4v5M1 14h3"/></svg></span><h3>DockGate</h3></div>
+            <a class="repo-link" href="https://github.com/zhaozhaozz/DockGate" target="_blank" rel="noopener noreferrer" aria-label="查看 DockGate 仓库"><svg class="icon"><use href="#external"/></svg></a>
+          </div>
+          <h4>把 Docker 权限，给到刚刚好。</h4>
+          <p>面向人与 AI 的自托管 Docker 与 Compose 平台。按资源粒度授权并支持高危审批，内置 41 个 MCP 工具与完整审计。</p>
+          <div class="tool-tags"><span>细粒度授权</span><span>高危审批</span><span>MCP / REST</span></div>
+        </article>
+
+        <article class="tool-card" id="shell-policy">
+          <div class="tool-card-top">
+            <div class="tool-title"><span class="tool-symbol policy-symbol"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 8 10 8 10s8-5 8-10V5Z"/><path d="m8 11 3 3 5-6"/></svg></span><h3>shell-policy</h3></div>
+            <a class="repo-link" href="https://github.com/zhaozhaozz/shell-policy" target="_blank" rel="noopener noreferrer" aria-label="查看 shell-policy 仓库"><svg class="icon"><use href="#external"/></svg></a>
+          </div>
+          <h4>先看懂命令，再决定放不放行。</h4>
+          <p>静态解析 shell 命令涉及的文件、网络、远端与容器操作，按 YAML 规则判定允许、询问或拒绝，已集成到 ShellGate。</p>
+          <div class="tool-tags"><span>静态解析</span><span>YAML 规则</span><span>CLI / Go 包</span></div>
+        </article>
+
+        <article class="tool-card" id="corespec">
+          <div class="tool-card-top">
+            <div class="tool-title"><span class="tool-symbol spec-symbol"><svg class="icon" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5Zm10 0v5h4M8 12h8M8 16h6"/></svg></span><h3>corespec</h3></div>
+            <a class="repo-link" href="https://github.com/zhaozhaozz/corespec" target="_blank" rel="noopener noreferrer" aria-label="查看 corespec 仓库"><svg class="icon"><use href="#external"/></svg></a>
+          </div>
+          <h4>保留需求的原话，也保留设计的来由。</h4>
+          <p>用 Skill 沉淀用户原始要求与设计决策，持续维护系统模块 Spec，让多轮迭代始终有据可循。</p>
+          <div class="tool-tags"><span>需求原文</span><span>设计决策</span><span>系统 Spec</span></div>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="footer section-width"><a class="brand" href="#"><img src="./assets/favicon.svg" width="28" height="28" alt=""><span>agent<span class="brand-light">tools</span>.</span></a><p>由 zhaozhaozz 构建 · 为更顺畅的人机协作</p><a href="https://github.com/zhaozhaozz" target="_blank" rel="noopener noreferrer">在 GitHub 继续探索<svg class="icon small"><use href="#external"/></svg></a></footer>
+
+  <footer class="footer section-width">
+    <a class="brand" href="./"><img src="./assets/favicon.svg" width="26" height="26" alt=""><span>agent<span class="brand-light">tools</span>.</span></a>
+    <p>由 zhaozhaozz 构建 · 独立开源工具，按需组合</p>
+    <div class="footer-links">
+      <a href="./missioncrew/">MissionCrew 专页</a>
+      <a href="https://github.com/zhaozhaozz" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon small"><use href="#external"/></svg></a>
+    </div>
+  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <noscript><div class="noscript">产品介绍与仓库链接可以直接浏览。启用 JavaScript 后，即可操作页面中的协作演示。</div></noscript>
+  <noscript><div class="noscript">产品介绍与链接均可直接浏览；启用 JavaScript 后可操作交互演示与一键复制。</div></noscript>
 </body>
 </html>
