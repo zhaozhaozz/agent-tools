@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <meta name="description" content="witden 是可自托管的开源 AI 员工平台：为每位 AI 员工分配独立 Docker 虚拟电脑，直接作为机器人在 Slack、飞书、Telegram 与 GitHub 中工作。">
+  <meta property="og:title" content="witden · 给 AI 一台虚拟电脑，让它成为团队同事">
+  <meta property="og:description" content="配置有身份、人设、记忆与技能的 AI 员工，在独立 Docker 虚拟电脑里执行命令、操作桌面与浏览器，接入团队消息渠道并在原处交付。">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light">
+  <title>witden · 给 AI 一台虚拟电脑，让它成为团队同事</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/NotoSansSC.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="module" src="../assets/witden.js"></script>
+</head>
+<body class="witden-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M16 5v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M15 6V3H3v12h3"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 20c-4 1-4-2-6-2m12 4v-4c.1-1-.3-1.8-1-2.3 3.3-.4 6.8-1.6 6.8-7.3A5.7 5.7 0 0 0 19.3 4 5.3 5.3 0 0 0 19.2.2S18 0 15 1.8a13.6 13.6 0 0 0-6 0C6 0 4.8.2 4.8.2A5.3 5.3 0 0 0 4.7 4a5.7 5.7 0 0 0-1.5 4.1c0 5.7 3.5 6.9 6.8 7.3-.7.5-1.1 1.3-1 2.3V22" transform="translate(1 1) scale(.9)"/></symbol>
+  </defs></svg>
+
+  <header class="header">
+    <a class="brand" href="../" aria-label="返回 Agent Tools 首页"><img src="../assets/favicon.svg" width="28" height="28" alt=""><span>agent<span class="brand-light">tools</span><span class="brand-dot">.</span></span></a>
+    <nav class="nav" aria-label="witden 页面导航">
+      <a href="../">返回总览</a>
+      <a href="#demo">在线演示</a>
+      <a href="#pillars">核心能力</a>
+      <a href="#deploy">快速部署</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/zhaozhaozz/witden" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#github"/></svg><span>GitHub</span><svg class="icon small"><use href="#external"/></svg></a>
+  </header>
+
+  <main id="main">
+    <section class="mc-hero witden-hero section-width">
+      <div class="mc-hero-copy">
+        <span class="mc-eyebrow">witden · 开源 Apache-2.0 · 自托管</span>
+        <h1>给 AI 一台虚拟电脑，<br>让它成为<span class="hero-accent">团队同事<span class="accent-line"></span></span>。</h1>
+        <p class="hero-intro">在控制台配置有身份、人设、记忆与技能的 AI 员工，用自选模型在独立 <strong>Docker 虚拟电脑</strong>里执行命令、读写文件、操作桌面和浏览器，直接接入 <strong>Slack、飞书、Telegram 与 GitHub</strong>，在原话题接收需求并回复成果。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#demo">体验在线交互演示<svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="button outline" href="#deploy">Docker 快速部署</a>
+          <a class="text-link" href="https://github.com/zhaozhaozz/witden" target="_blank" rel="noopener noreferrer">GitHub 仓库<svg class="icon small"><use href="#external"/></svg></a>
+        </div>
+        <div class="mc-stats">
+          <div><strong>独立虚拟电脑</strong><span>命令行与图形桌面隔离</span></div>
+          <div><strong>多渠道接入</strong><span>Slack / 飞书 / Telegram / GitHub</span></div>
+          <div><strong>密钥不出服务端</strong><span>审批流与网页实时接管</span></div>
+        </div>
+      </div>
+
+      <div class="witden-flow-card" aria-label="witden 工作流示意">
+        <div class="orbit-note"><span class="live-dot"></span>消息在哪里，工作就从哪里开始</div>
+        <div class="flow-step">
+          <span class="flow-tag">1 · 渠道触发</span>
+          <strong>Slack · 飞书 · Telegram · GitHub · Webhook</strong>
+          <p>默认长连接 / 长轮询接入，无需暴露内网控制台。</p>
+        </div>
+        <div class="flow-step active">
+          <span class="flow-tag">2 · 独立虚拟电脑执行</span>
+          <strong>AI 员工 + Docker 命令行 / 桌面与浏览器</strong>
+          <p>结合自身记忆、技能与项目文档库推进工作，后台命令不因超时中断。</p>
+        </div>
+        <div class="flow-step dark">
+          <span class="flow-tag">3 · 原处交付与治理</span>
+          <strong>审批放行 · 网页接管键鼠 · 成果回到原话题</strong>
+          <p>模型密钥与渠道凭据留在服务端，关键操作全链路留痕审计。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="playground">
+      <div class="section-width">
+        <div class="playground-bar">
+          <div>
+            <h2>在线交互演示：看 AI 员工如何接收与交付。</h2>
+            <p class="playground-note">以下为使用示例数据的交互演示，纯前端运行，无需登录。</p>
+          </div>
+        </div>
+
+        <article id="witden" class="demo-panel">
+          <div class="witden-window product-window">
+            <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>witden <span class="window-path">/ AI 员工工作台</span></span><span class="demo-label">交互预览</span></div>
+            <div class="witden-app">
+              <div class="inbox-panel">
+                <h4>从哪里收到工作？</h4>
+                <div class="source-options" role="group" aria-label="工作消息来源">
+                  <button type="button" class="source-option selected" data-source="feishu" aria-pressed="true"><span class="source-logo feishu">飞</span><span>飞书<small>项目群聊</small></span><svg class="icon"><use href="#arrow"/></svg></button>
+                  <button type="button" class="source-option" data-source="slack" aria-pressed="false"><span class="source-logo slack">S</span><span>Slack<small>团队频道</small></span><svg class="icon"><use href="#arrow"/></svg></button>
+                  <button type="button" class="source-option" data-source="github" aria-pressed="false"><span class="source-logo github-source"><svg class="icon"><use href="#github"/></svg></span><span>GitHub<small>Issue 与 PR</small></span><svg class="icon"><use href="#arrow"/></svg></button>
+                </div>
+                <div class="employee"><span class="employee-avatar">L<span class="live-dot"></span></span><div><strong>Lin · 项目助手</strong><small>有自己的职责、记忆和技能</small></div></div>
+              </div>
+              <div class="employee-work">
+                <div class="incoming-message"><div><span class="sender-avatar">你</span><strong id="witden-origin">飞书 · 项目群</strong></div><p id="witden-request">@Lin 整理本周项目进展，生成一份周报发到群里。</p></div>
+                <div class="computer">
+                  <div class="computer-top"><span><span class="live-dot"></span>Lin 的虚拟电脑</span><span>Docker 隔离环境</span></div>
+                  <div class="computer-body">
+                    <div class="computer-file"><span class="file-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong id="witden-file">weekly-report.md</strong><span id="witden-file-status">等待任务</span></div>
+                    <div class="computer-log" id="witden-log" aria-live="polite" aria-atomic="true"><span class="log-prompt">$</span> 等待接收团队消息<span class="caret" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+                <div id="witden-result" class="employee-reply"><svg class="icon"><use href="#check"/></svg><span>工作完成后，结果会回到发起消息的地方。</span></div>
+              </div>
+            </div>
+            <div class="witden-controls">
+              <div id="witden-progress" class="witden-progress" aria-label="witden 工作进度"><span class="active">收到消息</span><i></i><span>操作电脑</span><i></i><span>返回成果</span></div>
+              <button type="button" id="witden-run" class="button primary"><svg class="icon"><use href="#play"/></svg><span>让 Lin 开始工作</span></button>
+            </div>
+          </div>
+          <div class="feature-line">
+            <span><svg class="icon"><use href="#check"/></svg>每位员工独立虚拟电脑</span>
+            <span><svg class="icon"><use href="#check"/></svg>记忆与技能随工作积累</span>
+            <span><svg class="icon"><use href="#check"/></svg>支持审批与网页接管</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pillars" class="mc-pillars section-width">
+      <div class="section-heading">
+        <h2>核心能力</h2>
+        <p>面向团队级 AI 员工自托管部署，兼顾真实执行力、多渠道协作与严格安全边界。</p>
+      </div>
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">01</span>
+          <h3>独立 Docker 虚拟电脑，支持桌面与网页实时接管</h3>
+          <p>按版本化模板创建命令行或带图形桌面与浏览器的独立虚拟电脑，AI 操作绝不进入宿主机。长命令自动转入后台并在完成后通知，管理员可在浏览器中实时观看并接管键鼠，离开后自动交还。</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">02</span>
+          <h3>无缝接入团队渠道，支持跨话题与员工间协作</h3>
+          <p>Slack Socket Mode、飞书长连接、Telegram 长轮询均由服务端主动连接，无需公网地址；同步支持 GitHub Issue/PR、Webhook、定时计划与 Grok Bot。同一话题里的 AI 员工可互 <code>@</code>、委托或转交任务。</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">03</span>
+          <h3>三层记忆、可复用技能与共享项目文档库</h3>
+          <p>每位员工隔离维护通用记忆、话题记忆与成员印象；把发布或审校流程沉淀为带脚本的技能包写入虚拟电脑；项目文档库支持直读直写与增量恢复点备份。</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">04</span>
+          <h3>分级权限审批、密钥隔离与全链路审计</h3>
+          <p>工具权限按「始终允许 / 询问 / 禁用」细分，公开仓库输出敏感信息前可触发人工批准；模型 API Key 与渠道凭据加密保存在服务端，绝不进入虚拟电脑，支持紧急停止与完整操作审计。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="deploy" class="mc-install section-width">
+      <div class="section-heading">
+        <h2>快速部署</h2>
+        <p>使用 Docker Compose 自托管运行，预构建镜像发布在 <code>ghcr.io/zhaozhaozz/witden</code>。</p>
+      </div>
+      <div class="choice-grid">
+        <article>
+          <span class="choice-mini">Docker Compose · 三步启动</span>
+          <h3>下载配置、生成密钥、拉起服务。</h3>
+          <p>按仓库指南准备好 <code>docker-compose.yml</code> 与 <code>.env</code>（含管理员账号与加密主密钥）后，执行两条命令即可启动控制台与虚拟电脑镜像。</p>
+          <div class="code-stack">
+            <pre><code id="witden-deploy-code">docker compose --profile images pull
+docker compose up -d</code></pre>
+            <button type="button" id="copy-witden-deploy" aria-label="复制 witden Docker 启动命令"><svg class="icon small"><use href="#copy"/></svg></button>
+          </div>
+          <a class="button primary" href="https://github.com/zhaozhaozz/witden#快速开始" target="_blank" rel="noopener noreferrer">查看完整部署指南<svg class="icon small"><use href="#external"/></svg></a>
+        </article>
+
+        <article>
+          <span class="choice-mini">首次登录引导</span>
+          <h3>连上模型服务，自动创建首位桌面助手。</h3>
+          <p>启动后打开 <code>http://localhost:8320</code> 登录管理员控制台，按引导完成三步即可开始协作：</p>
+          <ol class="scenario-list">
+            <li>接入 OpenAI、Anthropic、DeepSeek、通义千问、Kimi、智谱、OpenRouter 或自建兼容服务。</li>
+            <li>自动检测对话、工具调用与图像理解能力，并创建桌面虚拟电脑与 <code>@assistant</code> / <code>@admin</code>。</li>
+            <li>在「设置 → 应用接入」按向导接入飞书、Slack、Telegram 或 GitHub。</li>
+          </ol>
+        </article>
+      </div>
+      <div class="closing-line">
+        <a class="text-link" href="../"><svg class="icon"><use href="#arrow-left"/></svg>返回 Agent Tools 总览</a>
+        <div class="closing-links">
+          <a href="../missioncrew/">查看 MissionCrew 专页<svg class="icon small"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/zhaozhaozz/witden/blob/main/docs/user-guide.md" target="_blank" rel="noopener noreferrer">使用指南<svg class="icon small"><use href="#external"/></svg></a>
+          <a href="https://github.com/zhaozhaozz/witden/blob/main/docs/security.md" target="_blank" rel="noopener noreferrer">安全说明<svg class="icon small"><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-width">
+    <a class="brand" href="../"><img src="../assets/favicon.svg" width="24" height="24" alt=""><span>agent<span class="brand-light">tools</span>.</span></a>
+    <p>witden · Apache-2.0 · 由 zhaozhaozz 构建</p>
+    <a href="https://github.com/zhaozhaozz/witden" target="_blank" rel="noopener noreferrer">在 GitHub 查看 witden<svg class="icon small"><use href="#external"/></svg></a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">产品介绍与部署说明均可直接浏览；启用 JavaScript 后可操作在线交互演示与一键复制。</div></noscript>
+</body>
+</html>

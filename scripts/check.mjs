@@ -3,7 +3,6 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../docs');
-const pages = ['index.html', 'missioncrew/index.html'];
 
 function checkPage(relPath) {
   const filePath = resolve(root, relPath);
@@ -36,18 +35,22 @@ function checkPage(relPath) {
 
 const indexHtml = checkPage('index.html');
 const mcHtml = checkPage('missioncrew/index.html');
+const witdenHtml = checkPage('witden/index.html');
 
 const css = readFileSync(resolve(root, 'assets/style.css'), 'utf8');
 for (const [, link] of css.matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)) {
   assert(existsSync(resolve(root, 'assets', link)), `Missing CSS asset ${link}`);
 }
-assert(indexHtml.includes('使用示例数据的交互演示'), 'Demo data must be clearly labeled');
-assert(indexHtml.includes('./missioncrew/'), 'Homepage must link to dedicated MissionCrew page');
+assert(indexHtml.includes('./missioncrew/'), 'Homepage must link to MissionCrew page');
+assert(indexHtml.includes('./witden/'), 'Homepage must link to witden page');
+assert(!indexHtml.includes('id="mission-run"'), 'Interactive demos belong on product pages, not homepage');
+assert(mcHtml.includes('使用示例数据的交互演示'), 'MissionCrew demo must be clearly labeled');
 assert(mcHtml.includes('../assets/images/missioncrew/chat.jpg'), 'MissionCrew page must include real screenshots');
+assert(witdenHtml.includes('使用示例数据的交互演示'), 'witden demo must be clearly labeled');
 assert(css.includes('prefers-reduced-motion'), 'Reduced motion must be supported');
 for (const product of ['MissionCrew', 'witden', 'ShellGate', 'DockGate', 'shell-policy', 'corespec']) {
   assert(indexHtml.includes(`github.com/zhaozhaozz/${product}`), `Missing repository ${product}`);
 }
 assert(statSync(resolve(root, 'assets/fonts/SpaceGrotesk.ttf')).size > 1000, 'SpaceGrotesk font is not a valid asset');
 assert(statSync(resolve(root, 'assets/fonts/NotoSansSC.woff2')).size > 10000, 'NotoSansSC font is not a valid asset');
-console.log('资源路径、跨页链接、页面锚点、仓库入口和动态效果设置检查通过。');
+console.log('三页资源路径、跨页链接、页面锚点、仓库入口和动态效果设置检查通过。');
